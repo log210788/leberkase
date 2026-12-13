@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clemens B&#x27;s Jeopardy! Showdown | Extra Interactive Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: { 50: '#fbf9f5', 100: '#f6f1e7', 200: '#ede3d1', 300: '#dfd0b5' },
+            autumn: { 50: '#fcf6f0', 100: '#f7e9db', 200: '#eed0b5', 400: '#d38c57', 500: '#be6f38', 600: '#a3582b', 700: '#854524', 800: '#6c3921' },
+            sage: { 50: '#f4f7f5', 100: '#e4ece7', 200: '#cadad1', 500: '#5b826f', 600: '#476858', 700: '#3a5448', 800: '#30443b' },
+            slatewarm: { 700: '#3d4441', 800: '#2b312e', 900: '#1e2321' }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      background-color: #f9f6f0;
+      background-image:
+        radial-gradient(at 8% 5%, rgba(238, 208, 181, 0.40) 0px, transparent 52%),
+        radial-gradient(at 92% 18%, rgba(202, 218, 209, 0.45) 0px, transparent 52%);
+      background-attachment: fixed;
+      color: #2b312e;
+    }
+    .sanctuary-card {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid #e6decb;
+      box-shadow: 0 12px 34px -10px rgba(91, 130, 111, 0.09);
+    }
+    .sanctuary-subcard {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e6decb;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <!-- UNIFIED PORTAL LESSON & EXTRA PAGES NAVIGATION BAR -->
+  <aside class="bg-gradient-to-r from-[#263830] via-[#355245] to-[#7c4322] text-white text-xs py-2.5 px-3 sm:px-6 shadow-md relative z-50 no-print border-b border-white/15">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-amber-200/90 font-bold mr-1">📖 Lessons:</span>
+        <a href="./index.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-amber-300/50 font-semibold text-[11px] transition whitespace-nowrap">⭐ Today • 13 Dec</a><a href="./lesson_11-28-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L4 • 28 Nov</a><a href="./lesson_11-21-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L3 • 21 Nov</a><a href="./notes_11-14-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L2 • 14 Nov</a><a href="./lesson_10-24-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L1 • 24 Oct</a>
+      </div>
+      <div class="flex items-center justify-between sm:justify-start gap-1.5 flex-wrap">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-200/95 font-bold mr-0.5">✨ Extra Pages:</span>
+        <a href="./quote_debate_lab.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-white/20 font-semibold text-[11px] transition whitespace-nowrap">🎙️ Quote Debate Lab</a><a href="./lesson_11-14-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-white/20 font-semibold text-[11px] transition whitespace-nowrap">💣 Pitch &amp; Bomb Defusal</a><a href="./jeopardy_studio.html" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-300 text-stone-950 font-bold text-[11px] shadow-sm ring-2 ring-white/50 whitespace-nowrap">🏆 Jeopardy! Game</a><a href="./archive.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-white/20 font-semibold text-[11px] transition whitespace-nowrap">📚 All Pages &amp; 250+ Words</a>
+        <select aria-label="Quick Jump Menu" onchange="if(this.value) window.location.href=this.value;" class="ml-1 bg-black/30 hover:bg-black/45 text-amber-100 border border-white/25 rounded-lg px-2 py-1 text-[11px] font-semibold focus:outline-none cursor-pointer max-w-[190px] sm:max-w-[230px]">
+          <option value="">⚡ Quick Jump to Any Lesson or Extra Page...</option><optgroup label="📖 Lesson Notes (Newest First)"><option value="./index.html">Lesson 05 • 13 Dec 2026 (TODAY - Landing Page) — Chaperoning, British &#x27;Catchphrase&#x27; Idioms &amp; Abitur Quote Debate</option><option value="./lesson_11-28-2026.html">Lesson 04 • 28 Nov 2026 — 4× Abitur Exams, Boarding Psychology &amp; Submarine Engineering</option><option value="./lesson_11-21-2026.html">Lesson 03 • 21 Nov 2026 — Long Night of Mathematics, Jeopardy! Showdown &amp; Erinnerungskultur</option><option value="./notes_11-14-2026.html">Lesson 02 • 14 Nov 2026 — Student Council Governance, Stasi Coercion &amp; Civil Rights Factions</option><option value="./lesson_10-24-2026.html">Lesson 01 • 24 Oct 2026 — Mallorca Sun, Glider Aerodynamics, Trench Realism &amp; Starship Troopers</option></optgroup><optgroup label="✨ Extra Interactive Pages & Studios"><option value="./quote_debate_lab.html">🎙️ Quote Debate Lab — Abitur Quote Debate &amp; Idiom Lab</option><option value="./lesson_11-14-2026.html">💣 Pitch &amp; Bomb Defusal — Abitur Pitch &amp; Verbal Defusal Studio</option><option value="./jeopardy_studio.html" selected>🏆 Jeopardy! Game — Clemens&#x27;s Berlin, Flight &amp; Cinema Jeopardy!</option><option value="./archive.html">📚 All Pages &amp; 250+ Words — All Pages Directory &amp; Master Lexicon</option></optgroup>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <header class="border-b border-[#e6decb] bg-[#fbf9f5]/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-autumn-600 text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">🏆</div>
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold text-slatewarm-900">Clemens's Berlin, Flight, Cinema &amp; Idiom Jeopardy!</h1>
+          <p class="text-xs text-stone-500">Replay the custom 5-category Lesson 03 board + today's British Idiom &amp; Dioptre bonus clues!</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="px-3.5 py-1.5 rounded-xl bg-parchment-100 border border-parchment-300 flex items-center gap-2">
+          <span class="text-xs font-semibold text-stone-600">Score:</span>
+          <span id="jep-score" class="font-mono font-bold text-base text-autumn-700">0</span>
+        </div>
+        <button onclick="openFinalJeopardy()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 text-xs font-bold shadow-sm transition">🌟 Final Jeopardy</button>
+        <button onclick="resetJeopardy()" class="px-3 py-2 rounded-xl bg-white border border-parchment-300 hover:bg-parchment-100 text-xs font-semibold text-stone-700 transition">↺ Reset</button>
+        <a href="./index.html" class="px-3.5 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-bold shadow-sm transition">🏠 Today's Lesson</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-6 flex-1 w-full">
+    <div id="jep-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+  </main>
+
+  <!-- Clue Modal -->
+  <div id="jep-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="sanctuary-card rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-5 bg-[#fffdf9]">
+      <div class="flex items-center justify-between border-b border-[#e6decb] pb-3">
+        <span id="m-cat" class="text-xs font-mono font-bold uppercase text-autumn-700"></span>
+        <span id="m-val" class="px-3 py-0.5 rounded-full bg-autumn-100 text-autumn-800 font-mono font-bold text-xs"></span>
+      </div>
+      <p id="m-q" class="font-serif text-xl sm:text-2xl font-bold text-slatewarm-900 leading-snug"></p>
+      <div id="m-ans-box" class="hidden p-4 rounded-2xl bg-sage-50 border border-sage-200 space-y-1">
+        <div class="text-[10px] font-mono uppercase font-bold text-sage-700">Official Answer</div>
+        <p id="m-a" class="font-serif font-bold text-lg text-sage-900"></p>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button id="btn-reveal" onclick="revealJepAnswer()" class="px-4 py-2.5 rounded-xl bg-slatewarm-900 hover:bg-slatewarm-800 text-white text-xs font-bold transition">Reveal Answer</button>
+        <div class="flex items-center gap-2">
+          <button onclick="scoreClue(true)" class="px-3.5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold transition">✓ Got It (+Points)</button>
+          <button onclick="scoreClue(false)" class="px-3.5 py-2 rounded-xl bg-autumn-100 hover:bg-autumn-200 text-autumn-900 text-xs font-bold transition">✗ Missed (-Points)</button>
+          <button onclick="closeJepModal()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition">Skip / Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BOARD = [{"cat": "Cold War & Civil Rights", "clues": [{"val": 100, "q": "The English translation (or full German name) of East Germany's secret intelligence service, the Stasi.", "a": "Ministry for State Security (Ministerium für Staatssicherheit)"}, {"val": 200, "q": "The exact historic date—day, month, and year—on which the Berlin Wall fell peacefully.", "a": "9 November 1989"}, {"val": 300, "q": "Her 1955 refusal to surrender her segregated bus seat in Montgomery sparked a city-wide boycott led by Dr. Martin Luther King Jr.", "a": "Rosa Parks"}, {"val": 400, "q": "The full official title of the August 1963 Washington DC rally where Dr. King delivered 'I Have a Dream'.", "a": "The March on Washington for Jobs and Freedom"}, {"val": 500, "q": "The most famous Allied Cold War crossing point in Berlin, where US and Soviet tanks faced off in October 1961.", "a": "Checkpoint Charlie"}]}, {"cat": "Flight & Aerodynamics", "clues": [{"val": 100, "q": "What happens to a glider's wing when the angle of attack becomes too steep and airflow separates?", "a": "It stalls (aerodynamic stall / Strömungsabriss)"}, {"val": 200, "q": "Rising columns of sun-warmed air that allow motorless sailplanes and gliders to gain altitude.", "a": "Thermals (die Thermik)"}, {"val": 300, "q": "The 19th-century Berlin 'Glider King' who completed over 2,000 documented glider flights.", "a": "Otto Lilienthal"}, {"val": 400, "q": "The Swiss physicist whose fluid-dynamics principle explains why faster airflow over a curved wing creates lower pressure.", "a": "Daniel Bernoulli"}, {"val": 500, "q": "The aerodynamic threshold (~1,235 km/h at sea level) known as Mach 1.", "a": "The sound barrier / speed of sound"}]}, {"cat": "Cinema & Literature", "clues": [{"val": 100, "q": "The German author of the 1929 WWI anti-war masterpiece 'All Quiet on the Western Front'.", "a": "Erich Maria Remarque"}, {"val": 200, "q": "The Dutch director behind satirical sci-fi classics 'Starship Troopers', 'RoboCop', and 'Total Recall'.", "a": "Paul Verhoeven"}, {"val": 300, "q": "Clemens's favourite 1957 black-and-white courtroom film exploring reasonable doubt inside a single jury room.", "a": "Twelve Angry Men (Die zwölf Geschworenen)"}, {"val": 400, "q": "The Edinburgh-based Scottish video game studio that created the satirical 'Grand Theft Auto' series.", "a": "Rockstar North (Rockstar Games)"}, {"val": 500, "q": "The omniscient figurehead of totalitarian state surveillance in George Orwell's dystopian novel '1984'.", "a": "Big Brother"}]}, {"cat": "Berlin, Bavaria & Europe", "clues": [{"val": 100, "q": "Munich's famous historic open-air food market right beside Marienplatz.", "a": "Viktualienmarkt"}, {"val": 200, "q": "The large glacial freshwater lake south of Munich near Tutzing.", "a": "Starnberger See"}, {"val": 300, "q": "The capital city of Mallorca and Spain's Balearic Islands.", "a": "Palma de Mallorca"}, {"val": 400, "q": "The idiomatic Latin meaning behind the traditional Bavarian and Austrian greeting 'Servus'.", "a": "'At your service!' (zu Ihren Diensten)"}, {"val": 500, "q": "Berlin's Tiergarten roundabout monument crowned by the golden goddess Victoria (distinct from the Brandenburg Gate's Quadriga).", "a": "The Victory Column (die Siegessäule)"}]}, {"cat": "British Idioms & C1 Precision", "clues": [{"val": 100, "q": "In classic Connect Four (Vier Gewinnt), how many vertical columns does the board actually have?", "a": "7 columns (7 wide × 6 high)"}, {"val": 200, "q": "British idiom from 'Catchphrase': do a quick coat of paint or light polish so something tired looks brand new.", "a": "Give it a lick of paint"}, {"val": 300, "q": "British idiom: hide or temporarily patch up deep structural problems without fixing the root cause.", "a": "Paper over the cracks"}, {"val": 400, "q": "Affectionate British slang for a young frontline infantry soldier in the British Army.", "a": "A squaddie"}, {"val": 500, "q": "The optical unit measuring the refractive power (strength) of glasses or prescription lenses.", "a": "A dioptre (diopter / die Dioptrie)"}]}];
+    var score = 0;
+    var played = {};
+    var activeClueKey = null;
+    var activeClueVal = 0;
+
+    function renderBoard() {
+      document.getElementById('jep-score').textContent = score;
+      document.getElementById('jep-grid').innerHTML = BOARD.map(function(col, cIdx) {
+        var cards = col.clues.map(function(cl, rIdx) {
+          var key = cIdx + '-' + rIdx;
+          var isDone = played[key];
+          var cls = isDone
+            ? 'w-full py-5 rounded-2xl bg-parchment-100/60 border border-parchment-200 text-stone-300 font-mono font-bold text-xl cursor-default'
+            : 'w-full py-5 rounded-2xl bg-gradient-to-br from-[#2b4438] to-[#3a5a4b] hover:from-autumn-600 hover:to-autumn-700 text-amber-200 font-mono font-bold text-2xl shadow-sm transition transform hover:-translate-y-0.5';
+          return '<button onclick="openClue(' + cIdx + ',' + rIdx + ')" ' + (isDone ? 'disabled' : '') + ' class="' + cls + '">' + (isDone ? '✓' : cl.val) + '</button>';
+        }).join('');
+        return '<div class="space-y-2.5">' +
+          '<div class="p-3.5 rounded-2xl bg-slatewarm-900 text-parchment-50 text-center font-serif font-bold text-base min-h-[60px] flex items-center justify-center shadow-xs">' + col.cat + '</div>' +
+          cards +
+        '</div>';
+      }).join('');
+    }
+
+    function openClue(cIdx, rIdx) {
+      var col = BOARD[cIdx];
+      var cl = col.clues[rIdx];
+      activeClueKey = cIdx + '-' + rIdx;
+      activeClueVal = cl.val;
+      document.getElementById('m-cat').textContent = col.cat;
+      document.getElementById('m-val').textContent = cl.val + ' Points';
+      document.getElementById('m-q').textContent = cl.q;
+      document.getElementById('m-a').textContent = cl.a;
+      document.getElementById('m-ans-box').classList.add('hidden');
+      document.getElementById('jep-modal').classList.remove('hidden');
+    }
+
+    function openFinalJeopardy() {
+      activeClueKey = 'final';
+      activeClueVal = 600;
+      document.getElementById('m-cat').textContent = '🌟 FINAL JEOPARDY • 1930s Cinema & Censorship';
+      document.getElementById('m-val').textContent = '600 Wager';
+      document.getElementById('m-q').textContent = 'In 1930, the Oscar-winning Hollywood adaptation of Erich Maria Remarque\'s "All Quiet on the Western Front" was banned in Germany following violent cinema disruptions orchestrated by which Nazi propaganda figure?';
+      document.getElementById('m-a').textContent = 'Joseph Goebbels';
+      document.getElementById('m-ans-box').classList.add('hidden');
+      document.getElementById('jep-modal').classList.remove('hidden');
+    }
+
+    function revealJepAnswer() {
+      document.getElementById('m-ans-box').classList.remove('hidden');
+    }
+
+    function scoreClue(correct) {
+      if (activeClueKey && activeClueKey !== 'final') played[activeClueKey] = true;
+      score += correct ? activeClueVal : -activeClueVal;
+      if (correct && typeof confetti === 'function') confetti({ particleCount: 40, spread: 55 });
+      closeJepModal();
+      renderBoard();
+    }
+
+    function closeJepModal() {
+      if (activeClueKey && activeClueKey !== 'final') played[activeClueKey] = true;
+      document.getElementById('jep-modal').classList.add('hidden');
+      renderBoard();
+    }
+
+    function resetJeopardy() {
+      score = 0;
+      played = {};
+      renderBoard();
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      renderBoard();
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

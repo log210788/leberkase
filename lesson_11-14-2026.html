@@ -102,6 +102,22 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+  <!-- UNIFIED PORTAL LESSON & EXTRA PAGES NAVIGATION BAR -->
+  <aside class="bg-gradient-to-r from-[#263830] via-[#355245] to-[#7c4322] text-white text-xs py-2.5 px-3 sm:px-6 shadow-md relative z-50 no-print border-b border-white/15">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-amber-200/90 font-bold mr-1">📖 Lessons:</span>
+        <a href="./index.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-amber-300/50 font-semibold text-[11px] transition whitespace-nowrap">⭐ Today • 13 Dec</a><a href="./lesson_11-28-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L4 • 28 Nov</a><a href="./lesson_11-21-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L3 • 21 Nov</a><a href="./notes_11-14-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L2 • 14 Nov</a><a href="./index.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L1 • 24 Oct</a>
+      </div>
+      <div class="flex items-center justify-between sm:justify-start gap-1.5 flex-wrap">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-200/95 font-bold mr-0.5">✨ Extra Pages:</span>
+        <a href="./quote_debate_lab.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-white/20 font-semibold text-[11px] transition whitespace-nowrap">🎙️ Quote Debate Lab</a><a href="./lesson_11-14-2026.html" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-300 text-stone-950 font-bold text-[11px] shadow-sm ring-2 ring-white/50 whitespace-nowrap">💣 Pitch &amp; Bomb Defusal</a><a href="./jeopardy_studio.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-white/20 font-semibold text-[11px] transition whitespace-nowrap">🏆 Jeopardy! Game</a><a href="./archive.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-white/20 font-semibold text-[11px] transition whitespace-nowrap">📚 All Pages &amp; 250+ Words</a>
+        <select aria-label="Quick Jump Menu" onchange="if(this.value) window.location.href=this.value;" class="ml-1 bg-black/30 hover:bg-black/45 text-amber-100 border border-white/25 rounded-lg px-2 py-1 text-[11px] font-semibold focus:outline-none cursor-pointer max-w-[190px] sm:max-w-[230px]">
+          <option value="">⚡ Quick Jump to Any Lesson or Extra Page...</option><optgroup label="📖 Lesson Notes (Newest First)"><option value="./index.html">Lesson 05 • 13 Dec 2026 (TODAY - Landing Page) — Chaperoning, British &#x27;Catchphrase&#x27; Idioms &amp; Abitur Quote Debate</option><option value="./lesson_11-28-2026.html">Lesson 04 • 28 Nov 2026 — 4× Abitur Exams, Boarding Psychology &amp; Submarine Engineering</option><option value="./lesson_11-21-2026.html">Lesson 03 • 21 Nov 2026 — Long Night of Mathematics, Jeopardy! Showdown &amp; Erinnerungskultur</option><option value="./notes_11-14-2026.html">Lesson 02 • 14 Nov 2026 — Student Council Governance, Stasi Coercion &amp; Civil Rights Factions</option><option value="./lesson_10-24-2026.html">Lesson 01 • 24 Oct 2026 — Mallorca Sun, Glider Aerodynamics, Trench Realism &amp; Starship Troopers</option></optgroup><optgroup label="✨ Extra Interactive Pages & Studios"><option value="./quote_debate_lab.html">🎙️ Quote Debate Lab — Abitur Quote Debate &amp; Idiom Lab</option><option value="./lesson_11-14-2026.html" selected>💣 Pitch &amp; Bomb Defusal — Abitur Pitch &amp; Verbal Defusal Studio</option><option value="./jeopardy_studio.html">🏆 Jeopardy! Game — Clemens&#x27;s Berlin, Flight &amp; Cinema Jeopardy!</option><option value="./archive.html">📚 All Pages &amp; 250+ Words — All Pages Directory &amp; Master Lexicon</option></optgroup>
+        </select>
+      </div>
+    </div>
+  </aside>
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-[#f9f6f0]/95 border-b border-[#e5dccb]">
@@ -136,9 +152,9 @@
           </button>
         </div>
 
-        <a href="./lesson_10-24-2026.html" class="text-xs font-semibold px-3 py-2 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 text-ink-700 flex items-center gap-1.5 transition">
+        <a href="./index.html" class="text-xs font-semibold px-3 py-2 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 text-ink-700 flex items-center gap-1.5 transition">
           <i data-lucide="book-open" class="w-3.5 h-3.5 text-autumn-600"></i>
-          <span>Lesson 01 Sanctuary</span>
+          <span>🏠 Today's Lesson (Landing Page)</span>
         </a>
       </div>
     </div>

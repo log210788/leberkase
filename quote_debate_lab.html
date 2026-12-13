@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clemens B • Abitur Quote Debate &amp; British Idiom Lab | Extra Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: { 50: '#fbf9f5', 100: '#f6f1e7', 200: '#ede3d1', 300: '#dfd0b5' },
+            autumn: { 50: '#fcf6f0', 100: '#f7e9db', 200: '#eed0b5', 400: '#d38c57', 500: '#be6f38', 600: '#a3582b', 700: '#854524', 800: '#6c3921' },
+            sage: { 50: '#f4f7f5', 100: '#e4ece7', 200: '#cadad1', 500: '#5b826f', 600: '#476858', 700: '#3a5448', 800: '#30443b' },
+            slatewarm: { 700: '#3d4441', 800: '#2b312e', 900: '#1e2321' }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      background-color: #f9f6f0;
+      background-image:
+        radial-gradient(at 8% 5%, rgba(238, 208, 181, 0.40) 0px, transparent 52%),
+        radial-gradient(at 92% 18%, rgba(202, 218, 209, 0.45) 0px, transparent 52%);
+      background-attachment: fixed;
+      color: #2b312e;
+    }
+    .sanctuary-card {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid #e6decb;
+      box-shadow: 0 12px 34px -10px rgba(91, 130, 111, 0.09);
+    }
+    .sanctuary-subcard {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e6decb;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <!-- UNIFIED PORTAL LESSON & EXTRA PAGES NAVIGATION BAR -->
+  <aside class="bg-gradient-to-r from-[#263830] via-[#355245] to-[#7c4322] text-white text-xs py-2.5 px-3 sm:px-6 shadow-md relative z-50 no-print border-b border-white/15">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-amber-200/90 font-bold mr-1">📖 Lessons:</span>
+        <a href="./index.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-amber-300/50 font-semibold text-[11px] transition whitespace-nowrap">⭐ Today • 13 Dec</a><a href="./lesson_11-28-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L4 • 28 Nov</a><a href="./lesson_11-21-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L3 • 21 Nov</a><a href="./notes_11-14-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L2 • 14 Nov</a><a href="./lesson_10-24-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/25 text-white/90 font-medium text-[11px] transition whitespace-nowrap">L1 • 24 Oct</a>
+      </div>
+      <div class="flex items-center justify-between sm:justify-start gap-1.5 flex-wrap">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-200/95 font-bold mr-0.5">✨ Extra Pages:</span>
+        <a href="./quote_debate_lab.html" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-300 text-stone-950 font-bold text-[11px] shadow-sm ring-2 ring-white/50 whitespace-nowrap">🎙️ Quote Debate Lab</a><a href="./lesson_11-14-2026.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-white/20 font-semibold text-[11px] transition whitespace-nowrap">💣 Pitch &amp; Bomb Defusal</a><a href="./jeopardy_studio.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-white/20 font-semibold text-[11px] transition whitespace-nowrap">🏆 Jeopardy! Game</a><a href="./archive.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 hover:bg-amber-300 text-amber-100 hover:text-stone-950 border border-white/20 font-semibold text-[11px] transition whitespace-nowrap">📚 All Pages &amp; 250+ Words</a>
+        <select aria-label="Quick Jump Menu" onchange="if(this.value) window.location.href=this.value;" class="ml-1 bg-black/30 hover:bg-black/45 text-amber-100 border border-white/25 rounded-lg px-2 py-1 text-[11px] font-semibold focus:outline-none cursor-pointer max-w-[190px] sm:max-w-[230px]">
+          <option value="">⚡ Quick Jump to Any Lesson or Extra Page...</option><optgroup label="📖 Lesson Notes (Newest First)"><option value="./index.html">Lesson 05 • 13 Dec 2026 (TODAY - Landing Page) — Chaperoning, British &#x27;Catchphrase&#x27; Idioms &amp; Abitur Quote Debate</option><option value="./lesson_11-28-2026.html">Lesson 04 • 28 Nov 2026 — 4× Abitur Exams, Boarding Psychology &amp; Submarine Engineering</option><option value="./lesson_11-21-2026.html">Lesson 03 • 21 Nov 2026 — Long Night of Mathematics, Jeopardy! Showdown &amp; Erinnerungskultur</option><option value="./notes_11-14-2026.html">Lesson 02 • 14 Nov 2026 — Student Council Governance, Stasi Coercion &amp; Civil Rights Factions</option><option value="./lesson_10-24-2026.html">Lesson 01 • 24 Oct 2026 — Mallorca Sun, Glider Aerodynamics, Trench Realism &amp; Starship Troopers</option></optgroup><optgroup label="✨ Extra Interactive Pages & Studios"><option value="./quote_debate_lab.html" selected>🎙️ Quote Debate Lab — Abitur Quote Debate &amp; Idiom Lab</option><option value="./lesson_11-14-2026.html">💣 Pitch &amp; Bomb Defusal — Abitur Pitch &amp; Verbal Defusal Studio</option><option value="./jeopardy_studio.html">🏆 Jeopardy! Game — Clemens&#x27;s Berlin, Flight &amp; Cinema Jeopardy!</option><option value="./archive.html">📚 All Pages &amp; 250+ Words — All Pages Directory &amp; Master Lexicon</option></optgroup>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <header class="border-b border-[#e6decb] bg-[#fbf9f5]/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-autumn-600 to-sage-600 text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">🎙️</div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-serif text-xl sm:text-2xl font-bold text-slatewarm-900">Abitur Quote Debate &amp; British Idiom Lab</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-100 text-amber-800 border border-amber-300">Built for Today's Request!</span>
+          </div>
+          <p class="text-xs text-stone-500">Interactive Controversial Quote Arena (45s/90s Timer), UK "Catchphrase" Visual Idioms &amp; All-Lessons Denglish Buster</p>
+        </div>
+      </div>
+      <a href="./index.html" class="px-3.5 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+        <span>🏠 Back to Today's Lesson (13 Dec)</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-7 flex-1 w-full">
+    <!-- Studio Mode Switcher -->
+    <nav class="sanctuary-card rounded-2xl p-2 flex flex-wrap gap-2">
+      <button onclick="setLabTab('quotes')" id="lab-btn-quotes" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sage-700 text-white shadow-sm transition flex items-center gap-2">
+        <i data-lucide="mic" class="w-4 h-4"></i>
+        <span>1. Abitur Quote Debate Arena (6 Controversial Quotes)</span>
+      </button>
+      <button onclick="setLabTab('catchphrase')" id="lab-btn-catchphrase" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-700 hover:bg-parchment-100 transition flex items-center gap-2">
+        <i data-lucide="tv" class="w-4 h-4 text-autumn-600"></i>
+        <span>2. "Say What You See" UK Idiom Cards (10 Idioms)</span>
+      </button>
+      <button onclick="setLabTab('denglish')" id="lab-btn-denglish" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-700 hover:bg-parchment-100 transition flex items-center gap-2">
+        <i data-lucide="zap" class="w-4 h-4 text-sage-600"></i>
+        <span>3. Master Denglish Fixer (Lessons 01–05)</span>
+      </button>
+    </nav>
+
+    <!-- PANEL 1: QUOTE DEBATE ARENA -->
+    <section id="lab-panel-quotes" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6decb] pb-3">
+              <span id="q-tag" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-autumn-100 text-autumn-800"></span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="prevQuote()" class="px-3 py-1.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-xs font-bold text-stone-700 transition">← Prev</button>
+                <span id="q-counter" class="font-mono text-xs font-bold text-stone-500 px-1">1 / 6</span>
+                <button onclick="nextQuote()" class="px-3 py-1.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-xs font-bold text-stone-700 transition">Next →</button>
+              </div>
+            </div>
+
+            <blockquote id="q-text" class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 leading-snug"></blockquote>
+            <p id="q-context" class="text-xs text-stone-500 font-medium"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-300 space-y-1">
+                <div class="text-[11px] font-mono font-bold uppercase text-stone-500">1. Surface Consensus ("Goes Without Saying")</div>
+                <p id="q-consensus" class="text-xs text-stone-700 leading-relaxed"></p>
+              </div>
+              <div class="p-4 rounded-2xl bg-autumn-50/80 border border-autumn-200 space-y-1">
+                <div class="text-[11px] font-mono font-bold uppercase text-autumn-800">2. Devil's Advocate Angle ("Touch a Sore Spot")</div>
+                <p id="q-devil" class="text-xs text-slatewarm-900 font-medium leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-mono font-bold uppercase text-sage-800">3 Analytical Dimensions You Can Argue:</div>
+              <ul id="q-angles" class="space-y-2 text-xs text-stone-700"></ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sage-50 border border-sage-200 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-bold uppercase text-sage-800">✨ C1/C2 Model Rebuttal Clincher</span>
+                <button onclick="speakCurrentClincher()" class="px-2.5 py-1 rounded-lg bg-sage-700 text-white text-[11px] font-semibold">🔊 Listen UK</button>
+              </div>
+              <p id="q-clincher" class="font-serif italic text-sm sm:text-base text-slatewarm-900"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stopwatch & C1 Phrase Bank -->
+        <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+          <div class="sanctuary-card rounded-3xl p-6 space-y-4 border-t-4 border-t-autumn-500">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold uppercase text-autumn-800">⏱️ Live Speaking Timer</span>
+              <span id="timer-mode-lbl" class="text-[11px] font-mono text-stone-500">90s C1 Comment</span>
+            </div>
+            <div id="timer-display" class="font-mono text-4xl font-bold text-center py-3 rounded-2xl bg-parchment-100 border border-parchment-300 text-slatewarm-900">01:30</div>
+            <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+              <button onclick="startDebateTimer(45, '45s Objective Outline')" class="py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slatewarm-900 transition">45s Outline</button>
+              <button onclick="startDebateTimer(90, '90s Concession Comment')" class="py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white transition">90s Debate</button>
+              <button onclick="resetDebateTimer()" class="py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-stone-700 transition">Reset</button>
+            </div>
+          </div>
+
+          <div class="sanctuary-card rounded-3xl p-5 space-y-3">
+            <h3 class="font-serif font-bold text-lg text-slatewarm-900">C1 Debate Frames (Click for Audio)</h3>
+            <div class="space-y-2 text-xs">
+              <button onclick="speakPhrase('That formal equality is essential goes without saying; however, viewing laws in a vacuum papers over real-world asymmetries.')" class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-autumn-50 border border-parchment-300 transition">
+                <strong class="text-autumn-800 block font-mono text-[10px]">1. BEYOND CONSENSUS</strong>
+                “That X is essential <em>goes without saying</em>; however, viewing it <em>in a vacuum</em> overlooks...”
+              </button>
+              <button onclick="speakPhrase('Admittedly, this observation is anecdotal, yet large-scale European studies point to a wider structural phenomenon.')" class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-autumn-50 border border-parchment-300 transition">
+                <strong class="text-sage-800 block font-mono text-[10px]">2. ANECDOTAL → STATISTICAL</strong>
+                “Admittedly, this example is <em>anecdotal</em>, yet empirical studies reveal a wider <em>phenomenon</em>...”
+              </button>
+              <button onclick="speakPhrase('While I completely respect your demographic argument, my rebuttal rests on a higher constitutional principle: individual bodily autonomy.')" class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-autumn-50 border border-parchment-300 transition">
+                <strong class="text-autumn-800 block font-mono text-[10px]">3. CONCESSION REBUTTAL</strong>
+                “While I respect your premise, my <em>rebuttal</em> rests on a higher principle: <em>bodily autonomy</em>.”
+              </button>
+              <button onclick="speakPhrase('Short-term subsidies merely paper over the cracks rather than addressing the underlying root cause.')" class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-autumn-50 border border-parchment-300 transition">
+                <strong class="text-sage-800 block font-mono text-[10px]">4. POLICY CRITIQUE IDIOM</strong>
+                “Short-term fixes merely <em>paper over the cracks</em> rather than solving the root cause.”
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANEL 2: CATCHPHRASE IDIOM CARDS -->
+    <section id="lab-panel-catchphrase" class="hidden space-y-5">
+      <div class="sanctuary-card rounded-3xl p-6 space-y-2">
+        <h2 class="font-serif text-2xl font-bold text-slatewarm-900">📺 “Say What You See!” — British Visual Idiom Deck</h2>
+        <p class="text-xs text-stone-600">Read the visual Catchphrase clue first, guess the British idiom aloud, and click <strong>Reveal Idiom</strong> to check!</p>
+      </div>
+      <div id="catchphrase-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- PANEL 3: MASTER DENGLISH FIXER -->
+    <section id="lab-panel-denglish" class="hidden space-y-5">
+      <div class="sanctuary-card rounded-3xl p-6 space-y-2">
+        <h2 class="font-serif text-2xl font-bold text-slatewarm-900">⚡ Master Denglish Fixer (All 5 Lessons)</h2>
+        <p class="text-xs text-stone-600">Read each real spoken 'Denglish' sentence from Lessons 01–05, fix it aloud yourself first, then click to reveal &amp; hear the C1 upgrade!</p>
+      </div>
+      <div id="denglish-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUOTES = [{"tag": "Today's Lesson Quote • Aims & Ambitions", "quote": "“Equal rights on paper do not mean equal opportunities in real life.”", "context": "Clemens's English course theme ('From Slavery to Civil Rights' → 'Aims & Ambitions').", "consensus": "Everyone readily agrees that formal legal equality alone doesn't guarantee identical starting points.", "devilsAdvocate": "Challenge what 'equal opportunity' actually demands: When governments try to engineer equal outcomes through targeted quotas or asymmetrical programmes, do they create genuine fairness—or reverse discrimination?", "angles": ["De Jure vs. De Facto Gap: Abolishing segregation on paper (1964/65) did not automatically erase generational wealth, housing, or schooling disparities.", "Implicit Institutional Bias: Blind-marking experiments across European schools reveal how unconscious stereotypes can shift subjective grades.", "Constitutional Asymmetry: Even basic laws contain asymmetries (e.g. Art. 12a Grundgesetz military conscription applying solely to men)."], "modelClincher": "That legal equality is indispensable goes without saying; however, viewing statutes in a vacuum papers over the structural and social asymmetries that shape real-world outcomes."}, {"tag": "Constitutional Philosophy • Today 88:50", "quote": "“In an ageing welfare state, demographic survival must outweigh absolute individual autonomy.”", "context": "Inspired by today's closing rebuttal comparing Germany's 1.3–1.4 fertility rate with individual bodily integrity.", "consensus": "Most people acknowledge Europe's shrinking workforce threatens the generational pension contract.", "devilsAdvocate": "Pit macroeconomic survival directly against constitutional liberty: At what exact boundary must state demographic engineering stop to protect bodily autonomy?", "angles": ["Utilitarian Maths: Below ~2.1 children per woman, pay-as-you-go pension systems place compounding tax burdens on younger cohorts.", "Deontological Limit: Once a state claims authority over bodily integrity (körperliche Unversehrtheit), fundamental civil liberty is compromised.", "Positive Incentives vs. Coercion: Free childcare, flexible parental leave (Elternzeit), and tax relief support families without crossing authoritarian lines."], "modelClincher": "Admittedly, Germany's demographic arithmetic is stark; nevertheless, trading away bodily autonomy to fix pension balance sheets would erode the very liberty a democracy exists to defend."}, {"tag": "Civic Memory • Lesson 03", "quote": "“Mandatory historical memorials can preserve facts, yet they cannot immunize a social-media generation against extremism.”", "context": "Connecting Clemens's reflections on 10th-grade memorial visits and Erinnerungskultur with modern political polarization.", "consensus": "Historical education is universally praised as a democratic pillar.", "devilsAdvocate": "Ask why political polarization still surges despite decades of mandatory history curricula: Does ritualized remembrance risk feeling distant unless paired with algorithmic media literacy?", "angles": ["Visceral Empathy: Walking through Dachau or reading primary Stasi files makes totalitarian coercion concrete rather than abstract.", "Social-Media Echo Chambers: Algorithms reward outrage and ruffle feathers faster than textbooks can contextualize.", "Active Civic Participation: Democratic resilience requires lived governance—like student councils—not passive ceremonies alone."], "modelClincher": "While memorial visits remain an irreplaceable moral anchor, historical memory cannot operate in a vacuum—it must be paired with critical media literacy."}, {"tag": "Surveillance & Order • Lesson 02", "quote": "“A society that trades privacy for spotless streets and total security eventually loses both trust and freedom.”", "context": "Drawing on our comparison of East German Stasi informants, border surveillance, and social scoring.", "consensus": "Citizens value safe, clean public spaces.", "devilsAdvocate": "Contrast visible public order (zero street crime, immaculate borders) with invisible psychological paranoia when neighbours suspect one another.", "angles": ["Surface Efficiency: Heavy camera networks and social scoring deter petty corruption and littering immediately.", "Social Paranoia: As East Germany's Stasi proved, pervasive surveillance corrodes trust between neighbours and stifles innovation.", "Proportionality: Rule-of-law oversight separates targeted policing from an unchecked police state."], "modelClincher": "On the surface, total surveillance delivers immaculate order; beneath the surface, however, it breeds social paranoia that hollows out civil society."}, {"tag": "Cinema & Rhetoric • Lesson 01", "quote": "“Satire exposes propaganda far more ruthlessly than tragedy ever could.”", "context": "Comparing Erich Maria Remarque's All Quiet on the Western Front with Paul Verhoeven's Starship Troopers.", "consensus": "Anti-war tragedies move audiences emotionally.", "devilsAdvocate": "Can grand cinematic production value accidentally make battle look epic—whereas tongue-in-cheek parody strips militarism of its glamour?", "angles": ["Visceral Tragedy: Remarque's trench realism shatters heroic myths through raw human suffering.", "Subversive Mimicry: Verhoeven's Starship Troopers imitates recruitment propaganda from the inside so viewers recognize manipulation in real time.", "Audience Risk: Subtle irony can be misread literally by uncritical viewers if the satire is too deadpan."], "modelClincher": "Where tragedy breaks the heart, great satire sharpens the eye—teaching citizens to spot recruitment rhetoric before the first shot is fired."}, {"tag": "Science & Ethics • Lesson 04", "quote": "“In an unstable world, refusing to engineer advanced weapons is not pacifism—it is naivety.”", "context": "From our Lesson 04 discussion on stealth U-boats, dual-use drones, lucrative defense R&D, and post-war military stigma.", "consensus": "Peace is preferable to arms races.", "devilsAdvocate": "Test pacifist ideals against deterrence reality: Does democratic security depend on having sharper engineers than authoritarian rivals?", "angles": ["Deterrence Paradox: Credible defensive capability (stealth submarines, air defense) prevents aggression before war starts.", "Dual-Use Grey Areas: Commercial drone and chemical innovations blur civilian and military boundaries.", "Moral Accountability: High salaries cannot replace strict parliamentary export controls and ethical oversight."], "modelClincher": "Ultimately, the ethical conundrum boils down to deterrence: democracies need impeccable engineering, anchored firmly to transparent constitutional restraint."}];
+    const CATCHPHRASES = [{"clue": "🖌️👅  A tiny brush stroke on an old rusty car → looks brand new!", "idiom": "Give it a lick of paint", "de": "einen frischen Anstrich verpassen / leicht aufmöbeln", "meaning": "Do a quick, light bit of tidying or polishing work to make something tired look fresh and brand new."}, {"clue": "📰🧱  Sticking thin newspaper sheets over deep cracks in a wall", "idiom": "Paper over the cracks", "de": "Probleme nur oberflächlich kaschieren / übertünchen", "meaning": "Hide or temporarily patch up deep structural faults under time constraints without solving the root problem."}, {"clue": "🪙📮  A giant bronze 1p coin dropping into a red Royal Mail pillar box", "idiom": "Penny Post / It's in the post", "de": "Ein-Penny-Post / Es ist schon auf dem Postweg", "meaning": "Britain's historic cheap postal service; 'It's in the post' means 'I've already sent it and it's on its way'."}, {"clue": "🛋️🥔  A potato with a moustache lounging in front of the television", "idiom": "Couch potato", "de": "der Stubenhocker / die Couch-Potato", "meaning": "Someone who spends hours sitting lazily on the sofa watching TV."}, {"clue": "🟢🇬 👥  A giant letter 'G' marching in front of a circle of mates", "idiom": "Leader of the gang", "de": "der Anführer der Freundesclique", "meaning": "In British English 'gang' warmly means a group of friends ('Hi gang!')—so the mate unofficially in charge."}, {"clue": "👖🏠  One partner wearing oversized trousers inside the family home", "idiom": "Wear the trousers / pants in the family", "de": "in der Familie die Hosen anhaben", "meaning": "To be the person in a household who holds the real decision-making authority."}, {"clue": "🪶🐓  Stroking a bird's feathers backwards until it squawks!", "idiom": "Ruffle someone's feathers", "de": "jemanden aus der Reserve locken / irritieren", "meaning": "Challenge comfortable assumptions in a debate or conversation in a way that wakes people up."}, {"clue": "❄️🤷  Turning an icy shoulder toward someone and walking calmly away", "idiom": "Give someone the cold shoulder", "de": "jemandem die kalte Schulter zeigen", "meaning": "Deliberately stay cool, distant, and unreactive toward someone."}, {"clue": "✋📏  Holding your arm straight out to keep polite distance", "idiom": "Keep someone at arm's length", "de": "jemanden höflich auf Abstand halten", "meaning": "Maintain healthy personal boundaries on the periphery without letting distractions pull you in."}, {"clue": "📡✈️  A stealth aircraft flying so low the green radar screen stays blank", "idiom": "Fly / go under the radar", "de": "unter dem Radar bleiben / nicht zur Zielscheibe werden", "meaning": "Stay inconspicuous so an unpredictable authority figure doesn't make you a target."}];
+    const DENGLISH_DRILLS = [{"lesson": "L5 (Today)", "bad": "Yesterday I did a schooling how to supervise class trips.", "good": "Yesterday I did a training course on how to chaperone school trips.", "rule": "'Schooling' = entire childhood education. Use 'training course / workshop' + 'chaperone'."}, {"lesson": "L5 (Today)", "bad": "Next week I have to hold about four presentations.", "good": "Next week I have to give (or deliver) four presentations.", "rule": "'Ein Referat halten' → give / deliver a presentation (you 'hold' a meeting)."}, {"lesson": "L5 (Today)", "bad": "When I was younger, I was used to bake with my mother.", "good": "When I was younger, I used to bake with my mum.", "rule": "'Used to + verb' = past habit; 'be used to + -ing' = accustomed to."}, {"lesson": "L5 (Today)", "bad": "You have to be optimistic and then everything will have an end.", "good": "You have to stay optimistic—everything will work out in the end.", "rule": "'Everything will work out' expresses optimism (literal 'have an end' sounds ominous!)."}, {"lesson": "L5 (Today)", "bad": "If you argument that... Germany has 1.4% childs per woman.", "good": "If you argue that... Germany's fertility rate is 1.4 children per woman.", "rule": "Verb = 'to argue' ('argument' is a noun); irregular plural = 'children'."}, {"lesson": "L5 & L3", "bad": "If I would read it, I would know it. / If I would have stayed awake...", "good": "If I read it, I would know it. / If I had stayed awake, I would have slept...", "rule": "Never put 'would' inside the 'if'-clause in 2nd or 3rd conditionals!"}, {"lesson": "L4 (28 Nov)", "bad": "I've made bad experiences with her, and every exam I've written until now...", "good": "I've had bad experiences with her, and every exam I've sat (or taken) so far...", "rule": "'Have experiences' (never 'make'); 'sit / take an exam so far'."}, {"lesson": "L4 (28 Nov)", "bad": "Everybody in Germany calls a mobile phone a 'Handy'.", "good": "'Handy' is a German false friend—native speakers say 'mobile phone' (UK) or 'cell phone' (US).", "rule": "In real English, 'handy' is an adjective meaning 'useful / convenient'."}, {"lesson": "L4 (28 Nov)", "bad": "I was interested into tanks and we deconstructed a radioactive chamber.", "good": "I was interested in tanks, and our school dismantled a radioactive chamber.", "rule": "'Interested in' + 'dismantle / decommission' physical equipment."}, {"lesson": "L3 (21 Nov)", "bad": "I didn't drink alcohol until 5 a.m., so can I say I'm hungover?", "good": "I stayed up until 5 a.m. without alcohol, so I'm overtired / sleep-deprived.", "rule": "'Hungover' is strictly from alcohol; use 'overtired' or 'running on fumes'."}, {"lesson": "L2 (14 Nov)", "bad": "Yesterday there was a great party, and I attended to it.", "good": "Yesterday there was a great party, and I attended it.", "rule": "'Attend an event' takes a direct object (no 'to'!). 'Attend to' means deal with a task."}, {"lesson": "L2 (14 Nov)", "bad": "250,000 agents to surveillance all the others, and what will be teached.", "good": "250,000 agents to surveil (or monitor) everyone else, and what will be taught.", "rule": "'Surveillance' is a noun (verb: 'surveil / monitor'); irregular past participle: 'taught'."}];
+
+    var qIdx = 0;
+    var timerInterval = null;
+    var timerRemaining = 90;
+
+    function speakPhrase(txt) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'en-GB';
+      window.speechSynthesis.speak(u);
+    }
+
+    function setLabTab(tab) {
+      ['quotes', 'catchphrase', 'denglish'].forEach(function(t) {
+        document.getElementById('lab-panel-' + t).classList.toggle('hidden', t !== tab);
+        var btn = document.getElementById('lab-btn-' + t);
+        btn.className = (t === tab)
+          ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sage-700 text-white shadow-sm transition flex items-center gap-2'
+          : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-700 hover:bg-parchment-100 transition flex items-center gap-2';
+      });
+    }
+
+    function renderQuote() {
+      var q = QUOTES[qIdx];
+      document.getElementById('q-tag').textContent = q.tag;
+      document.getElementById('q-counter').textContent = (qIdx + 1) + ' / ' + QUOTES.length;
+      document.getElementById('q-text').textContent = q.quote;
+      document.getElementById('q-context').textContent = q.context;
+      document.getElementById('q-consensus').textContent = q.consensus;
+      document.getElementById('q-devil').textContent = q.devilsAdvocate;
+      document.getElementById('q-clincher').textContent = '“' + q.modelClincher + '”';
+      document.getElementById('q-angles').innerHTML = q.angles.map(function(a) {
+        return '<li class="p-3 rounded-xl bg-white border border-parchment-300 leading-relaxed">• ' + a + '</li>';
+      }).join('');
+    }
+
+    function nextQuote() { qIdx = (qIdx + 1) % QUOTES.length; renderQuote(); }
+    function prevQuote() { qIdx = (qIdx - 1 + QUOTES.length) % QUOTES.length; renderQuote(); }
+    function speakCurrentClincher() { speakPhrase(QUOTES[qIdx].modelClincher); }
+
+    function updateTimerUI() {
+      var m = Math.floor(timerRemaining / 60);
+      var s = timerRemaining % 60;
+      document.getElementById('timer-display').textContent = (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+    }
+
+    function startDebateTimer(sec, label) {
+      if (timerInterval) clearInterval(timerInterval);
+      timerRemaining = sec;
+      document.getElementById('timer-mode-lbl').textContent = label;
+      updateTimerUI();
+      timerInterval = setInterval(function() {
+        timerRemaining--;
+        updateTimerUI();
+        if (timerRemaining <= 0) {
+          clearInterval(timerInterval);
+          if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 60 });
+        }
+      }, 1000);
+    }
+
+    function resetDebateTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerRemaining = 90;
+      updateTimerUI();
+    }
+
+    function renderCatchphrases() {
+      document.getElementById('catchphrase-grid').innerHTML = CATCHPHRASES.map(function(c, i) {
+        var clean = c.idiom.replace(/'/g, "\\'");
+        return '<div class="sanctuary-subcard rounded-2xl p-5 space-y-3">' +
+          '<div class="text-xs font-mono font-bold text-autumn-800">Visual Clue #' + (i + 1) + '</div>' +
+          '<p class="font-serif font-bold text-lg text-slatewarm-900">' + c.clue + '</p>' +
+          '<button onclick="document.getElementById(\'cp-ans-' + i + '\').classList.toggle(\'hidden\')" class="px-3 py-1.5 rounded-xl bg-parchment-100 hover:bg-autumn-100 border border-parchment-300 text-xs font-bold text-slatewarm-900 transition">Reveal British Idiom ▾</button>' +
+          '<div id="cp-ans-' + i + '" class="hidden p-3.5 rounded-xl bg-sage-50 border border-sage-200 space-y-1.5">' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="font-serif font-bold text-lg text-sage-900">✨ ' + c.idiom + '</span>' +
+              '<button onclick="speakPhrase(\'' + clean + '\')" class="px-2 py-0.5 rounded bg-sage-700 text-white text-[10px] font-bold">🔊 UK</button>' +
+            '</div>' +
+            '<p class="text-xs text-stone-700">' + c.meaning + '</p>' +
+            '<p class="text-xs font-semibold text-autumn-800">🇩🇪 ' + c.de + '</p>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function renderDenglish() {
+      document.getElementById('denglish-grid').innerHTML = DENGLISH_DRILLS.map(function(d, i) {
+        var clean = d.good.replace(/'/g, "\\'");
+        return '<div class="sanctuary-subcard rounded-2xl p-5 space-y-3 border-l-4 border-l-autumn-500">' +
+          '<div class="flex items-center justify-between text-[11px] font-mono">' +
+            '<span class="font-bold text-autumn-800">Upgrade #' + (i + 1) + '</span>' +
+            '<span class="px-2 py-0.5 rounded bg-parchment-100 text-stone-600">' + d.lesson + '</span>' +
+          '</div>' +
+          '<div class="p-2.5 rounded-xl bg-autumn-50 border border-autumn-200 text-xs text-stone-700"><strong>Spoken Denglish:</strong> “' + d.bad + '”</div>' +
+          '<button onclick="var el=document.getElementById(\'dg-ans-' + i + '\'); el.classList.toggle(\'hidden\'); if(!el.classList.contains(\'hidden\') && typeof confetti===\'function\') confetti({particleCount:20,spread:40,origin:{y:0.85}});" class="px-3 py-1.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-bold transition">Check C1 Native Upgrade ✓</button>' +
+          '<div id="dg-ans-' + i + '" class="hidden p-3 rounded-xl bg-sage-50 border border-sage-200 space-y-1.5 text-xs">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<strong class="text-sage-900">✨ “' + d.good + '”</strong>' +
+              '<button onclick="speakPhrase(\'' + clean + '\')" class="px-2 py-0.5 rounded bg-sage-700 text-white text-[10px] font-bold shrink-0">🔊 UK</button>' +
+            '</div>' +
+            '<p class="text-stone-600">' + d.rule + '</p>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      renderQuote();
+      renderCatchphrases();
+      renderDenglish();
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
