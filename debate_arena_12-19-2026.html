@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clemens B • Lesson 06 • Hot-Topic Debate Arena (19 Dec 2026) — Teacher Screen</title>
+<style>
+  :root { --bg:#faf6ef; --card:#fffdf8; --ink:#2f2a24; --muted:#7a6f62; --autumn:#b8572b; --sage:#4f6b52; --line:#e7dccb; --gold:#f3e2b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { padding:22px 28px 10px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fff6e8,#faf6ef); }
+  header h1 { margin:0; font-size:28px; } header p { margin:4px 0 0; color:var(--muted); font-family:system-ui,sans-serif; font-size:14px; }
+  nav { display:flex; gap:6px; flex-wrap:wrap; padding:12px 28px; position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:5; }
+  nav button { font:600 14px system-ui,sans-serif; border:1px solid var(--line); background:#fff; padding:8px 14px; border-radius:999px; cursor:pointer; }
+  nav button.on { background:var(--autumn); color:#fff; border-color:var(--autumn); }
+  main { padding:20px 28px 60px; max-width:1200px; }
+  section { display:none; } section.on { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 22px; margin:0 0 16px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .say { background:#fff3d6; border:2px solid #e2b04a; border-radius:14px; padding:14px 18px; font-size:22px; font-weight:bold; margin:10px 0; }
+  .say::before { content:"🗣 SAY: "; color:var(--autumn); }
+  .quote { font-size:26px; font-style:italic; margin:6px 0 10px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media (max-width:800px){ .grid2{grid-template-columns:1fr;} }
+  .side { border-radius:14px; padding:12px 16px; font-family:system-ui,sans-serif; font-size:15px; }
+  .pro { background:#eef5ee; border:1px solid #cfe0cf; } .con { background:#fbefe8; border:1px solid #efd2c2; }
+  .side h4 { margin:0 0 6px; font-size:15px; } .side ul { margin:0; padding-left:18px; }
+  .devil { background:#2f2a24; color:#fdf3e0; border-radius:14px; padding:12px 16px; margin-top:12px; font-family:system-ui,sans-serif; font-size:15px; }
+  .devil b { color:#f5b971; }
+  .tag { display:inline-block; font:600 12px system-ui,sans-serif; background:var(--gold); padding:2px 10px; border-radius:999px; margin-right:6px; }
+  .why { font-family:system-ui,sans-serif; font-size:14px; color:var(--muted); }
+  button.copy { font:600 13px system-ui,sans-serif; background:var(--sage); color:#fff; border:0; border-radius:10px; padding:7px 12px; cursor:pointer; margin-top:10px; }
+  button.copy.done { background:#2e7d32; }
+  .timer { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-family:system-ui,sans-serif; }
+  .timer .clock { font:700 54px ui-monospace,monospace; min-width:150px; }
+  .timer button { font:600 14px system-ui,sans-serif; padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  table { border-collapse:collapse; width:100%; font-family:system-ui,sans-serif; font-size:15px; }
+  td, th { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .said { color:#a33; } .better { color:#256b2c; font-weight:600; }
+  .claim { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .verdict { display:none; margin-top:8px; font-family:system-ui,sans-serif; font-size:15px; }
+  .verdict.show { display:block; }
+  .v-fact { color:#256b2c; font-weight:700; } .v-partly { color:#a86b00; font-weight:700; } .v-myth { color:#a33; font-weight:700; }
+  .flow { font-family:system-ui,sans-serif; font-size:15px; }
+  .flow li { margin:4px 0; }
+  .note { font-family:system-ui,sans-serif; font-size:14px; background:#eef2f7; border:1px solid #d5dfeb; border-radius:12px; padding:10px 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎙️ Hot-Topic Debate Arena: Lesson 06</h1>
+  <p>Clemens B. • Saturday 19 Dec 2026 • 16:00 BKK / 10:00 Berlin • Teacher screen: Clemens sees only the Preply canvas. Use the green buttons to copy each block into it.</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- PLAN -->
+<section id="plan">
+  <div class="card">
+    <h2>Lesson flow (50 min, stretches to 90)</h2>
+    <ol class="flow">
+      <li><b>00–05 · Check-in.</b> Did the 13 Dec notes work? Which quote is his English class on this week? <i>(He promised to send his quotes. If he has one, debate it first.)</i></li>
+      <li><b>05–12 · Upgrade drill.</b> Six of his real lines from 13 Dec (tab 2). He fixes them himself first.</li>
+      <li><b>12–40 · Debate Arena.</b> 2–3 quotes (tab 3). Flip the coin: he often has to argue the side he <i>disagrees</i> with (steelman). 60s prep → 90s opening → your devil's-advocate push → 45s rebuttal with a concession flip.</li>
+      <li><b>40–47 · Evidence Challenge.</b> (tab 4) You read a punchy claim; he says <b>Fact / Partly / Myth</b> and must ask <i>"What's your source?"</i> This builds the Abitur habit of testing claims.</li>
+      <li><b>47–50 · Wrap.</b> He picks the quote he'd like to bring to his English class and says his best sentence again.</li>
+    </ol>
+    <p class="note">Why this works for him: on 13 Dec he asked to practise <b>commenting on controversial quotes</b>, the format his English course uses every week (course topic: <i>Aims &amp; Ambitions</i>). He said he wants to try far-left and far-right positions "to get the best arguments for my perspective". So every round makes him build both sides.</p>
+  </div>
+  <div class="card">
+    <h3>Coin flip &amp; timer</h3>
+    <div class="timer">
+      <div class="clock" id="clock">01:30</div>
+      <button onclick="setT(60)">60s prep</button><button onclick="setT(90)">90s opening</button><button onclick="setT(45)">45s rebuttal</button>
+      <button onclick="startT()">▶ Start</button><button onclick="stopT()">⏸</button>
+      <button onclick="flip()">🪙 Flip side</button><span id="coin" style="font:700 20px system-ui"></span>
+    </div>
+  </div>
+</section>
+
+<!-- DRILL -->
+<section id="drill">
+  <div class="card">
+    <h2>Upgrade drill: his real lines from 13 Dec</h2>
+    <p class="why">Read his line aloud. Let him spot the German interference first, then show the upgrade.</p>
+    <table id="drillTable"><tr><th>He said</th><th>Upgrade</th><th>Why</th></tr></table>
+    <button class="copy" onclick="copyText(drillCanvas(), this)">📋 Copy drill for canvas (his lines only)</button>
+    <button class="copy" onclick="copyText(drillCanvas(true), this)">📋 Copy drill with answers</button>
+  </div>
+</section>
+
+<!-- ARENA -->
+<section id="arena"><div id="quotes"></div></section>
+
+<!-- EVIDENCE -->
+<section id="evidence">
+  <div class="card">
+    <h2>Evidence Challenge: Fact, Partly or Myth?</h2>
+    <p class="why">Read the claim with full confidence, like a politician. He gives a verdict, then must ask for a source using a phrase from the toolkit. Click the claim to reveal the answer.</p>
+    <button class="copy" onclick="copyText(claimsCanvas(), this)">📋 Copy all claims for canvas</button>
+  </div>
+  <div id="claims"></div>
+</section>
+
+<!-- TOOLKIT -->
+<section id="toolkit">
+  <div class="card">
+    <h2>C1 Debate Toolkit</h2>
+    <div class="grid2">
+      <div class="side pro"><h4>Concession flip (Abitur gold)</h4><ul>
+        <li>While there is certainly merit to the view that…, it overlooks…</li>
+        <li>Admittedly, on the surface…; that said, looking beneath the surface…</li>
+        <li>I'd go along with that up to a point, but…</li></ul></div>
+      <div class="side con"><h4>Attacking an argument (not a person)</h4><ul>
+        <li>That's a straw man: nobody is actually claiming…</li>
+        <li>Correlation isn't causation.</li>
+        <li>That's anecdotal. One family isn't a data set.</li>
+        <li>That's a slippery-slope argument.</li></ul></div>
+      <div class="side pro"><h4>Demanding evidence</h4><ul>
+        <li>What's your source for that?</li>
+        <li>The burden of proof is on you.</li>
+        <li>Is that the adjusted or the unadjusted figure?</li>
+        <li>Which study? Which country? Which year?</li></ul></div>
+      <div class="side con"><h4>Buying time like a native</h4><ul>
+        <li>That's a fair point, but let me push back on one thing.</li>
+        <li>Let me play devil's advocate for a second.</li>
+        <li>If I can just finish my point…</li>
+        <li>Where I'd draw the line is…</li></ul></div>
+    </div>
+    <button class="copy" onclick="copyText(toolkitCanvas(), this)">📋 Copy toolkit for canvas</button>
+  </div>
+  <div class="card">
+    <h3>Vocabulary from last time worth recycling</h3>
+    <p class="flow"><b>unlawful but exempt from punishment</b> (rechtswidrig, aber straffrei) · <b>a legal grey area / loophole</b> · <b>bodily autonomy</b> · <b>intergenerational fairness</b> · <b>to steelman</b> (the opposite of a straw man) · <b>to ruffle someone's feathers</b> · <b>to touch a nerve / a sore spot</b> · <b>leniency</b></p>
+  </div>
+</section>
+
+</main>
+<script>
+const TABS = [["plan","1 · Plan & Timer"],["drill","2 · Upgrade Drill"],["arena","3 · Debate Arena"],["evidence","4 · Evidence Challenge"],["toolkit","5 · Toolkit"]];
+const nav = document.getElementById('nav');
+TABS.forEach(([id,label],i)=>{ const b=document.createElement('button'); b.textContent=label; b.onclick=()=>show(id); b.id='b-'+id; nav.appendChild(b); });
+function show(id){ TABS.forEach(([t])=>{ document.getElementById(t).classList.toggle('on',t===id); document.getElementById('b-'+t).classList.toggle('on',t===id); }); }
+show('plan');
+
+function copyText(t, btn){ navigator.clipboard.writeText(t).then(()=>{ const o=btn.textContent; btn.textContent='✅ Copied'; btn.classList.add('done'); setTimeout(()=>{btn.textContent=o; btn.classList.remove('done');},1500); }); }
+
+// ---- timer & coin
+let T=90, iv=null; const clock=document.getElementById('clock');
+function draw(){ clock.textContent=String(Math.floor(T/60)).padStart(2,'0')+':'+String(T%60).padStart(2,'0'); clock.style.color=T<=10?'#a33':''; }
+function setT(s){ stopT(); T=s; draw(); } function startT(){ stopT(); iv=setInterval(()=>{ if(T>0){T--;draw();} else stopT(); },1000); } function stopT(){ clearInterval(iv); iv=null; }
+function flip(){ document.getElementById('coin').textContent = Math.random()<.5 ? '→ Clemens argues FOR' : '→ Clemens argues AGAINST'; }
+
+// ---- drill (his real lines, 13 Dec transcript)
+const DRILL = [
+  ["This is actually been part of my English lessons.","This has actually been part of my English lessons.","Present perfect: has been (not \"is been\")."],
+  ["The girl in front of me also didn't have finished the paper.","The girl in front of me hadn't finished her paper either.","Past perfect = had + finished. Negative + also → either."],
+  ["If you argument that it's better for society…","If you argue that it's better for society…","Argument = noun; argue = verb (German: argumentieren)."],
+  ["You need at least two childs per woman.","You need at least two children per woman (about 2.1).","Irregular plural: child → children."],
+  ["We get birth rates like 1.3%.","Our birth rate is about 1.3 or 1.4 children per woman.","Fertility rate isn't a percentage."],
+  ["There's an empty space left for consequences.","Legally it's a grey area: unlawful, but exempt from punishment.","'Rechtswidrig, aber straffrei' = unlawful but not punished."],
+];
+const dt=document.getElementById('drillTable');
+DRILL.forEach(([s,b,w])=>{ const r=dt.insertRow(); r.innerHTML=`<td class="said">“${s}”</td><td class="better">${b}</td><td class="why">${w}</td>`; });
+function drillCanvas(ans){ return "UPGRADE DRILL (your lines from 13 Dec)\n"+DRILL.map((d,i)=>`${i+1}. "${d[0]}"`+(ans?`\n   → ${d[1]}`:"")).join("\n"); }
+
+// ---- debate quotes
+const QUOTES = [
+ { tag:"His own life • Germany 2026", q:"If the state can call up its young men, it must call up its young women too, or no one at all.",
+   say:"Clemens, this one is about YOU. Germany's new military-service law asks every man born from 2008 to fill in a questionnaire. Women: optional. Fair?",
+   pro:["Art. 3 of the Grundgesetz promises equality, but Art. 12a only lets men be conscripted.","Modern armies need drone pilots, medics and cyber experts, not only physical strength.","Scandinavian model: Norway (2015) and Sweden (2017) conscript both sexes."],
+   con:["Women already carry most unpaid care work and pregnancy; that's a form of service too.","Forcing anyone into the army clashes with individual liberty, so the fair answer is 'no one'.","A volunteer professional army may simply be more effective than unwilling conscripts."],
+   devil:"\"Equal rights means equal duties. If women want equality on paper, they should want it in the barracks too. Otherwise it's a buffet: take the rights, skip the duties.\"",
+   facts:"Conscription in Germany was suspended in 2011. The new Wehrdienst law (from 1 Jan 2026) makes the questionnaire compulsory for men and voluntary for women; compulsory service could return if there aren't enough volunteers. Art. 12a GG: women may never be forced to serve with weapons." },
+ { tag:"Equal opportunity, part 2", q:"Schools today are built for girls; boys are the new disadvantaged group.",
+   say:"Last time your class quote was 'equal rights on paper do not mean equal opportunities'. Let's test it from the other side.",
+   pro:["Girls outperform boys in reading in almost every OECD country (PISA).","More than half of German Abitur graduates are girls; boys repeat years and leave school without a qualification more often.","Sit-still, written-homework culture may reward traits girls develop earlier."],
+   con:["Women are still under-represented in leadership and in well-paid STEM careers.","The gender pay gap in Germany is about 16% unadjusted (about 6% adjusted).","If boys underperform, the cause may be culture (e.g. 'school isn't cool'), not the system."],
+   devil:"\"We spent 40 years fixing schools for girls. It worked so well that now boys are the ones falling behind, and nobody wants to talk about it.\"",
+   facts:"Good moment to make him ask: 'Adjusted or unadjusted?' and 'Is that cause or correlation?'" },
+ { tag:"Your generation", q:"Banning social media for under-16s would protect young people more than any school ever could.",
+   say:"Australia did this a year ago, in December 2025. You're 16. Would you vote for it?",
+   pro:["Links between heavy use and anxiety, poor sleep and attention.","Algorithms are designed to be addictive; children can't consent to that design.","A shared rule takes away the 'everyone else is on it' peer pressure."],
+   con:["Teenagers will just use VPNs or lie about their age, so the ban is only symbolic.","Age checks mean ID checks, so everyone loses privacy.","It cuts young people off from news, communities and political debate."],
+   devil:"\"Your generation is the most anxious in history, and you're defending the thing that made you anxious. That's Stockholm syndrome.\"",
+   facts:"Australia's under-16 ban took effect on 10 Dec 2025, and other countries are debating copying it." },
+ { tag:"Aims & Ambitions (his course topic)", q:"Meritocracy is a myth that lets the winners believe they deserve everything they have.",
+   say:"This connects to your course topic, Aims and Ambitions. Is success earned, or mostly luck?",
+   pro:["Michael Sandel (The Tyranny of Merit): parents' money buys tutoring, networks and confidence.","Where you're born decides a lot: in Germany, children of academics are far more likely to go to university.","Winners overrate effort and underrate luck (survivorship bias)."],
+   con:["Hard work clearly changes outcomes, as your own Abitur preparation shows.","If we stop rewarding merit, motivation and innovation collapse.","Calling it a 'myth' insults people who really did climb from nothing."],
+   devil:"\"Be honest, Clemens: if you get a 1.0 Abitur, will you say it was luck? Nobody calls their own success luck. Only other people's.\"",
+   facts:"Ask him to bring in a real person (an athlete, a founder, a Berliner) as an example." },
+ { tag:"Money • hot in Germany", q:"Inherited wealth is the biggest unearned privilege; it should be taxed far more heavily.",
+   say:"Imagine your grandparents leave you a flat in Berlin. Should the state take a big piece of it?",
+   pro:["Germany collects roughly as much from tobacco tax as from inheritance tax.","Firms passed down in families often pay little or nothing thanks to exemptions.","It's the purest example of a reward you did nothing for."],
+   con:["The money was already taxed when the parents earned it, so this is double taxation.","Family firms (the Mittelstand) could be broken up to pay the tax.","Wanting to provide for your children is one of the strongest human motives."],
+   devil:"\"If you believe in meritocracy, you must hate inheritance. You can't have both.\"",
+   facts:"Nice link from the previous quote: watch whether he can keep his position consistent across both." },
+ { tag:"Free speech", q:"A generation protected from offensive ideas will not be able to handle disagreement as adults.",
+   say:"Last time you said your friends live in a bubble. Is protecting people from offensive ideas kind, or dangerous?",
+   pro:["Debate skills are like muscles: no resistance, no strength.","Echo chambers on social media make people more extreme, not less.","Universities exist to test ideas, not to make people comfortable."],
+   con:["Some 'opinions' are harassment; protecting people is not censorship.","Free speech has limits everywhere, and Germany bans Holocaust denial for good historical reasons.","Feeling safe can make people more willing to speak up."],
+   devil:"\"Every time someone says 'that's offensive', what they really mean is 'I don't have a counter-argument'.\"",
+   facts:"Strong link to Germany's Erinnerungskultur (Lesson 03): where should a democracy draw the line?" },
+];
+const qbox=document.getElementById('quotes');
+QUOTES.forEach((x,i)=>{
+  const d=document.createElement('div'); d.className='card';
+  d.innerHTML=`<span class="tag">Round ${i+1}</span><span class="tag">${x.tag}</span>
+   <div class="quote">“${x.q}”</div>
+   <div class="say">${x.say}</div>
+   <div class="grid2"><div class="side pro"><h4>✅ FOR: ammunition</h4><ul>${x.pro.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+   <div class="side con"><h4>❌ AGAINST: ammunition</h4><ul>${x.con.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>
+   <div class="devil"><b>😈 Your devil's-advocate push</b> (say it after his opening; he must rebut it with a concession flip):<br>${x.devil}</div>
+   <p class="why">📎 ${x.facts}</p>`;
+  const b=document.createElement('button'); b.className='copy'; b.textContent='📋 Copy quote + task for canvas';
+  b.onclick=()=>copyText(`DEBATE ROUND ${i+1}\n"${x.q}"\n\n1) 60s prep  2) 90s opening  3) Louie pushes back  4) 45s rebuttal with a concession flip:\n"While there is certainly merit to…, it overlooks…"`, b);
+  const b2=document.createElement('button'); b2.className='copy'; b2.style.marginLeft='8px'; b2.textContent='📋 Copy both sides (after the round)';
+  b2.onclick=()=>copyText(`"${x.q}"\nFOR:\n- ${x.pro.join('\n- ')}\nAGAINST:\n- ${x.con.join('\n- ')}`, b2);
+  d.appendChild(b); d.appendChild(b2); qbox.appendChild(d);
+});
+
+// ---- evidence challenge
+const CLAIMS = [
+  ["In Germany, women can never be forced to serve in the army with weapons.","fact","Fact. Article 12a of the Grundgesetz."],
+  ["More girls than boys pass the Abitur in Germany.","fact","Fact. Girls make up more than half of Abitur graduates."],
+  ["Teachers all over Europe deliberately give girls higher marks for the same work.","partly","Partly. A French study (Terrier, 2020) found maths teachers graded girls more generously than blind tests did. But it doesn't show it's deliberate, or true everywhere in Europe. Good example of a real study being stretched too far."],
+  ["Germany has the lowest birth rate in Europe.","myth","Myth. Germany is about 1.35–1.4, low but not the lowest: Malta, Spain and Italy are lower."],
+  ["Women in Germany earn 16% less than men for exactly the same job.","partly","Partly. 16% is the unadjusted gap across all jobs. For comparable jobs and qualifications it's about 6%. Ask: adjusted or unadjusted?"],
+  ["Abortion is legal in Germany.","partly","Partly. Under §218 it is technically unlawful, but not punished in the first 12 weeks after counselling. That's the 'grey area' he described last time."],
+  ["Germany gets about as much money from tobacco tax as from inheritance tax.","fact","Roughly fact. Both are in the region of €10–15 billion a year."],
+  ["Australia has banned social media for under-16s.","fact","Fact. It took effect in December 2025."],
+];
+const cbox=document.getElementById('claims');
+CLAIMS.forEach(([c,v,a],i)=>{
+  const d=document.createElement('div'); d.className='card';
+  d.innerHTML=`<div class="claim"><div class="say" style="cursor:pointer;flex:1" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">${i+1}. ${c}</div></div>
+  <div class="verdict"><span class="v-${v}">${v.toUpperCase()}</span>: ${a}</div>`;
+  cbox.appendChild(d);
+});
+function claimsCanvas(){ return "EVIDENCE CHALLENGE: Fact, Partly or Myth?\nThen ask: \"What's your source?\"\n\n"+CLAIMS.map((c,i)=>`${i+1}. ${c[0]}`).join("\n"); }
+function toolkitCanvas(){ return [...document.querySelectorAll('#toolkit .side')].map(s=>s.querySelector('h4').textContent.toUpperCase()+"\n"+[...s.querySelectorAll('li')].map(l=>"- "+l.textContent).join("\n")).join("\n\n"); }
+</script>
+</body>
+</html>
