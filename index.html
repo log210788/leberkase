@@ -1,902 +1,2293 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="generator" content="Lesson publisher">
-<meta name="lesson-id" content="clemens-b-20261226-1930">
-<title></title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--base:#f9f6f0;--card:rgba(255,253,249,.92);--line:#e6decb;--line2:#d9c8b0;--ink:#2b312e;--soft:#5c6660;--g1:rgba(238,208,181,.42);--g2:rgba(202,218,209,.48);--g3:rgba(246,241,231,.7);
---sage:#3a5448;--sage1:#f4f7f5;--sage2:#cadad1;--rust:#854524;--rust1:#fcf6f0;--rust2:#eed0b5;--parch:#fbf9f5;--parch2:#dfd0b5;
---serif:"Cormorant Garamond",Georgia,"Nanum Myeongjo",serif;--sans:"Plus Jakarta Sans",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
-body[data-theme=winchester]{--base:#f3f6f5;--card:rgba(252,254,253,.93);--line:#d7e2dc;--line2:#b8ccc2;--ink:#26312d;--soft:#52635c;--g1:rgba(202,218,209,.5);--g2:rgba(219,228,238,.48);--g3:rgba(244,240,230,.55)}
-body[data-theme=twilight]{--base:#f5efe6;--card:rgba(253,249,242,.94);--line:#e2d2be;--line2:#cfaea0;--ink:#2d2622;--soft:#665850;--g1:rgba(226,176,134,.36);--g2:rgba(214,196,176,.42);--g3:rgba(235,220,202,.55)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 var(--sans);background:radial-gradient(at 8% 5%,var(--g1),transparent 52%),radial-gradient(at 92% 18%,var(--g2),transparent 52%),radial-gradient(at 50% 88%,var(--g3),transparent 58%),var(--base);background-attachment:fixed}
-#leaves{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.8}
-button{-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible,summary:focus-visible,a:focus-visible,.tickbox input:focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:8px}
-header{border-bottom:1px solid var(--line);background:rgba(251,249,245,.85)}
-.in{max-width:1180px;margin:auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
-.brand{display:flex;gap:12px;align-items:center;min-width:0}
-.mark{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:#fff;font:700 21px var(--serif);background:linear-gradient(135deg,#476858,#5b826f 50%,#be6f38)}
-.brand b{font:700 21px/1.15 var(--serif)}
-.ctl{display:flex;gap:8px;font-size:12px}
-.ctl>*{border:1px solid var(--parch2);border-radius:12px;background:rgba(255,255,255,.9)}
-.leaf{padding:7px 12px;font-weight:600}
-.moods{display:flex;padding:3px}
-.moods button{padding:4px 9px;border-radius:9px;color:var(--soft)}
-.moods [aria-pressed=true]{background:#f7e9db;color:#6c3921;font-weight:600}
-main{max-width:1180px;margin:auto;padding:28px 24px 64px;display:grid;gap:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 36px;box-shadow:0 12px 36px -10px rgba(91,130,111,.1),0 4px 14px -3px rgba(43,49,46,.04)}
-.pill{display:inline-block;padding:3px 13px;border-radius:99px;background:#e4ece7;border:1px solid var(--sage2);color:#30443b;font-size:12.5px;font-weight:500}
-h1{font:700 42px/1.14 var(--serif);margin:12px 0 14px}
-h1 em{color:var(--rust);font-weight:600;white-space:nowrap}
-.prog{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:14px}
-.sub{margin:0;white-space:nowrap}
-.bar{flex:1;max-width:260px;height:8px;border-radius:9px;background:#ede3d1;overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#5b826f,#d38c57);transition:width .3s}
-.top{display:grid;gap:14px;margin-top:26px}
-.top section{border-radius:18px;padding:18px 20px;border:1px solid var(--parch2);background:var(--parch)}
-.top .focus{border-color:var(--rust2);background:var(--rust1)}
-.top .words{border-color:var(--sage2);background:var(--sage1)}
-h2{font:700 22px/1.2 var(--serif);margin:0 0 8px}
-.top ol,.top ul{margin:0;padding:0;list-style:none}
-.top li,summary{padding:4px 0}
-.top small{color:var(--soft);font-size:14px}
-.focus li,.words li,summary{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
-.focus li span,.words li span{font-weight:600}
-summary{cursor:pointer;list-style:none;font-weight:600;-webkit-tap-highlight-color:transparent}
-summary small{font-weight:400}
-summary::-webkit-details-marker{display:none}
-summary small::after,time::after{content:'';display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
-details[open] summary small::after,li.open time::after{transform:rotate(-135deg)}
-details ul{padding:0 0 6px!important}
-details li{color:var(--soft);font-size:14px}
-.tip{margin:0 0 14px;color:var(--soft);font-size:14px}
-.heads{display:none}
-#list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-#list li{border:1px solid var(--parch2);border-radius:18px;background:var(--parch);overflow:hidden}
-.said{display:flex;align-items:flex-start;gap:2px;padding:0 6px 0 4px}
-.line{flex:1;min-width:0;text-align:left;padding:12px 0 14px;display:block}
-time{display:block;font:500 12px/1.7 var(--mono);color:var(--rust)}
-.txt{margin:0;overflow-wrap:anywhere}
-.copy{flex:none;min-width:44px;min-height:44px;margin-top:8px;display:grid;place-items:center;color:var(--soft);font-size:12px}
-.copy svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-.copy span{display:none}
-.copy.done{color:var(--sage)}.copy.done svg{display:none}.copy.done span{display:block}
-.tickbox{flex:none;width:44px;height:44px;margin-top:6px;display:grid;place-items:center;cursor:pointer}
-.tickbox input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid #8b9690;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center}
-.tickbox input:checked{background:#476858;border-color:#476858}
-.tickbox input:checked::after{content:'';width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
-.better{display:none;padding:12px 16px 14px 48px;background:var(--sage1);border-top:1px solid var(--sage2)}
-.better .copy{display:none}
-li.open .better{display:block}
-.better b{color:var(--sage);font-weight:700;background:linear-gradient(120deg,rgba(226,176,134,.28),rgba(165,191,177,.34));border-radius:5px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.why{margin:5px 0 0;color:var(--soft);font-size:14px}
-.done-row .line .txt,.done-row .better .fix{opacity:.55}
-.full{display:inline-block;margin-top:24px;padding:11px 20px;border-radius:14px;background:var(--sage);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
-.whole>summary{font:700 22px/1.2 var(--serif)}
-.whole>summary::after{content:' +'}.whole[open]>summary::after{content:' \2212'}
-.turn{margin:14px 0;overflow-wrap:anywhere}.turn time::after{display:none}
-.links ul{list-style:none;margin:0;padding:0}.links a{display:inline-block;padding:8px 0;color:var(--sage);font-weight:600}
-@media(max-width:759px){.in{padding:8px 14px}.brand b{font-size:18px}.mark{width:34px;height:34px;border-radius:12px;font-size:18px}.moods{display:none}.leaf{padding:5px 9px;font-size:11px}
- main{padding:14px 12px 40px;gap:14px}.card{padding:20px 14px;border-radius:22px}h1{font-size:31px;margin:9px 0 10px}.top{gap:10px;margin-top:18px}.top section{padding:12px 14px}.top li,summary{padding:2px 0}h2{font-size:20px;margin-bottom:4px}
- .in{flex-wrap:nowrap}.ctl{flex:none}.words ul{display:flex;flex-wrap:wrap;gap:0 18px}}
-@media(min-width:760px){
- .top{grid-template-columns:1fr 1.15fr .85fr}.top.two{grid-template-columns:1.2fr 1fr}
- .tip,time::after{display:none}
- .heads{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:10px}
- .heads span{font:700 24px/1.2 var(--serif);padding-left:20px}
- #list li{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;background:none;overflow:visible}
- .said,.better,li.open .better{display:flex;border:1px solid var(--parch2);border-radius:18px;background:var(--parch)}
- .said{padding:0 8px 0 6px}
- .better,li.open .better{gap:2px;padding:0 8px 0 20px;border-color:var(--sage2);background:var(--sage1)}
- .line{cursor:text;user-select:text}
- .better .fix{flex:1;min-width:0;padding:32px 0 14px}
- .better .copy{display:grid;align-self:flex-start}
-}
-@media print{#leaves,.ctl{display:none}.better{display:block!important}}
-</style></head><body data-theme="kensington">
-<canvas id="leaves" aria-hidden="true"></canvas>
-<header><div class="in"><div class="brand"><span class="mark" aria-hidden="true"></span><b></b></div>
-<div class="ctl"><button class="leaf"></button><div class="moods"></div></div></div></header>
-<main>
-<div class="card">
-<span class="pill"></span>
-<h1></h1>
-<div class="prog"><p class="sub"></p><div class="bar" aria-hidden="true"><i></i></div></div>
-<div class="top">
- <section class="focus"><h2>Practise these three</h2><ol></ol></section>
- <section class="repeats"><h2>These keep coming back</h2></section>
- <section class="words"><h2>Five words to keep</h2><ul></ul></section>
-</div>
-</div>
-<div class="card">
-<p class="tip">Tap a sentence to see the natural version.</p>
-<div class="heads"><span>You said</span><span>More natural</span></div>
-<ol id="list"></ol>
-</div>
-<details class="card whole"><summary>Full transcript</summary><div class="turns"></div></details>
-<div class="card links"><h2>More</h2><ul></ul></div>
-</main><script>
-// Filled in by Lesson publisher. In "better", *stars* mark the changed words.
-const LESSON = {
- "id": "clemens-b-20261226-1930",
- "student": "Clemens",
- "lesson": "26 December",
- "date": "26 December 2026",
- "focus": [
-  {
-   "fix": "False friends",
-   "example": "pronunciation, city centre, politicians"
-  },
-  {
-   "fix": "did and didn't",
-   "example": "Did you have a nice Christmas?"
-  },
-  {
-   "fix": "Small words",
-   "example": "interested in, part of, on television"
-  }
- ],
- "repeats": [
-  {
-   "title": "False friends from German",
-   "count": "In 2 lessons",
-   "seen": [
-    [
-     "24 October",
-     "If you're not self-conscious enough, your friends push you..."
-    ],
-    [
-     "26 December",
-     "I can also distinct from them"
-    ]
-   ]
-  }
- ],
- "words": [
-  [
-   "the outskirts",
-   "der Stadtrand"
-  ],
-  [
-   "to distinguish",
-   "unterscheiden"
-  ],
-  [
-   "purchasing power",
-   "die Kaufkraft"
-  ],
-  [
-   "an abbreviation",
-   "eine Abkürzung"
-  ],
-  [
-   "shenanigans",
-   "der Unfug, lustige Streiche"
-  ]
- ],
- "sentences": [
-  {
-   "time": "00:41",
-   "said": "Did you have had an eye, have had a nice Christmas?",
-   "better": "*Did you have* a nice Christmas?",
-   "why": "After 'did', use the simple verb: 'did you have'."
-  },
-  {
-   "time": "01:47",
-   "said": "So actually expected it to be somehow stressful",
-   "better": "So *I* actually expected it to be *kind of* stressful.",
-   "why": "English always needs the 'I'. For 'irgendwie' here, say 'kind of'."
-  },
-  {
-   "time": "01:47",
-   "said": "We were inviting over like 12 people from our family",
-   "better": "We *had* about 12 people *over* from our family.",
-   "why": "'Have people over' means they come to your home. Use 'about' for a rough number."
-  },
-  {
-   "time": "01:47",
-   "said": "we also came along pretty good",
-   "better": "We all *got along* pretty *well*.",
-   "why": "'Miteinander auskommen' is 'get along'. After a verb, use 'well', not 'good'."
-  },
-  {
-   "time": "03:40",
-   "said": "usually we would celebrate it in the house of my grandparents",
-   "better": "Usually we *celebrate* it *at my grandparents' house*.",
-   "why": "It's still a habit, so use the present. Use 's for people."
-  },
-  {
-   "time": "03:40",
-   "said": "They are on the border to the on the border there like near the border of the city",
-   "better": "They *live on the outskirts* of the city.",
-   "why": "Countries have borders. The edge of a city is 'the outskirts'."
-  },
-  {
-   "time": "03:40",
-   "said": "we are in the central city",
-   "better": "We *live* in the *city centre*.",
-   "why": "'Stadtzentrum' is 'city centre'."
-  },
-  {
-   "time": "03:40",
-   "said": "we didn't have had like a lot of room",
-   "better": "We *didn't have* a lot of room.",
-   "why": "After 'didn't', use the simple verb: 'didn't have'."
-  },
-  {
-   "time": "05:07",
-   "said": "we decided that everybody every family is going to brew bring one or two salads",
-   "better": "We decided that every family *would* bring one or two salads.",
-   "why": "After 'decided' in the past, use 'would'."
-  },
-  {
-   "time": "05:07",
-   "said": "also in the german television",
-   "better": "also *on* German television",
-   "why": "Things are 'on television', with no 'the'."
-  },
-  {
-   "time": "13:30",
-   "said": "if you want anything different, you gotta move to Bavaria",
-   "better": "If you want anything different, *you've got to go* to Bavaria.",
-   "why": "'Move' means live there (umziehen). For a trip, say 'go'."
-  },
-  {
-   "time": "13:30",
-   "said": "And I can also distinct from them",
-   "better": "And I can also *distinguish between* them.",
-   "why": "'Distinct' is an adjective. The verb is 'distinguish between'."
-  },
-  {
-   "time": "18:19",
-   "said": "they got on their journey and brew the best beer in the world",
-   "better": "They *set off* on their journey and *brewed* the best beer in the world.",
-   "why": "'Set off' means start a journey. The past of 'brew' is 'brewed'."
-  },
-  {
-   "time": "19:59",
-   "said": "they aren't as interested into profits",
-   "better": "They aren't as interested *in* profits.",
-   "why": "Always 'interested in'."
-  },
-  {
-   "time": "21:09",
-   "said": "everything got more expensive but the people are buying less and less",
-   "better": "Everything *has got* more expensive, but *people* are buying less and less.",
-   "why": "Since 2019 until now, so use 'has got'. People in general has no 'the'."
-  },
-  {
-   "time": "21:09",
-   "said": "the minimum wage is all year by year increasing because the politics don't understand what economy means",
-   "better": "The minimum wage *goes up every year* because *politicians* don't understand *how the economy works*.",
-   "why": "'Politics' is the subject. The people are 'politicians'."
-  },
-  {
-   "time": "23:41",
-   "said": "We drove the whole on the whole side of the river by bike",
-   "better": "We *cycled* the whole *way along* the river.",
-   "why": "You drive a car, but you ride a bike or cycle."
-  },
-  {
-   "time": "33:44",
-   "said": "some people that went to England or had an exchange, they tell me",
-   "better": "Some people *who* went to England or *did* an exchange *told* me",
-   "why": "Use 'who' for people. You 'do' an exchange."
-  },
-  {
-   "time": "34:08",
-   "said": "Is the tea actually still such an important social, like, role?",
-   "better": "*Does* tea still *play* such an important social role?",
-   "why": "'Eine Rolle spielen' is 'play a role'. No 'the' for tea in general."
-  },
-  {
-   "time": "37:00",
-   "said": "your spelling is really great from German perspective",
-   "better": "Your *pronunciation* is really great from *a* German perspective.",
-   "why": "Spelling is how you write a word. Pronunciation is how you say it."
-  },
-  {
-   "time": "41:47",
-   "said": "when I'm graduate or like getting the first certificate",
-   "better": "when I *graduate* or get *my* first certificate",
-   "why": "'Graduate' is the verb here: 'I graduate', without 'am'."
-  },
-  {
-   "time": "43:28",
-   "said": "it feels name is like a short shortcoming you know if you shorten a word",
-   "better": "The name is like *an abbreviation*, you know, *when* you shorten a word.",
-   "why": "A shortcoming is a weakness. A short form is an 'abbreviation'."
-  },
-  {
-   "time": "46:43",
-   "said": "if I'm I finished these 2 years",
-   "better": "*once I've* finished these two years",
-   "why": "This will happen, so say 'once' or 'when', not 'if'."
-  },
-  {
-   "time": "47:35",
-   "said": "you don't have to like be part in it",
-   "better": "You don't have to be part *of* it.",
-   "why": "Always 'part of something'."
-  },
-  {
-   "time": "47:35",
-   "said": "the brexit was a bad decision and it was like also only pushed by populists",
-   "better": "*Brexit* was a bad decision, and it was only pushed by populists.",
-   "why": "No 'the' before Brexit. The idea is called 'populism'."
-  },
-  {
-   "time": "51:49",
-   "said": "Sounds also really great.",
-   "better": "*That* sounds really great *too*.",
-   "why": "Put 'too' at the end. Start with 'That'."
-  },
-  {
-   "time": "53:51",
-   "said": "it would have been illegal to have this lesson if you had German worker rights",
-   "better": "It would *be* illegal to have this lesson if you had German *workers' rights*.",
-   "why": "This is about now, so use 'would be'."
-  },
-  {
-   "time": "53:51",
-   "said": "this morning I was like running with the running group",
-   "better": "This morning I *went running* with the running group.",
-   "why": "For a finished activity, say 'I went running'."
-  },
-  {
-   "time": "53:51",
-   "said": "I got to relief some stress",
-   "better": "I got to *relieve* some stress.",
-   "why": "'Relief' is the noun. The verb is 'relieve'."
-  },
-  {
-   "time": "53:51",
-   "said": "I actually have no appointments",
-   "better": "I actually have no *plans*.",
-   "why": "Appointments are for work or offices. With free time, say 'plans'."
-  },
-  {
-   "time": "55:22",
-   "said": "are we going to meet in 2026 again?",
-   "better": "Are we going to meet *again in 2026*?",
-   "why": "The time goes at the end."
-  }
- ],
- "transcript": [
-  [
-   "00:14",
-   "Lewis",
-   "Hi, Clemens. How are you today? Hey, good to see you. How are you doing?"
-  ],
-  [
-   "00:26",
-   "Lewis",
-   "Good to see you."
-  ],
-  [
-   "00:29",
-   "Clemens",
-   "Oh, yeah. Now I can hear you now. Oh, okay."
-  ],
-  [
-   "00:33",
-   "Lewis",
-   "Good, good. How was your Christmas?"
-  ],
-  [
-   "00:41",
-   "Clemens",
-   "First of all, Merry Christmas to you. Merry Christmas. Hello, nice to see you. Yes, yes. Yeah, what? And Christmas has been really great. I'd say so. Yeah, and how about you? Did you have had an eye, have had a nice Christmas? How is it in Vietnam?"
-  ],
-  [
-   "01:06",
-   "Lewis",
-   "Oh, I went to China. I went to China."
-  ],
-  [
-   "01:09",
-   "Clemens",
-   "Yeah, you told me. Right."
-  ],
-  [
-   "01:16",
-   "Lewis",
-   "It was great. I was eating insects in China. And you know, just trying all the local dishes and yeah, yeah. But how was your Christmas?"
-  ],
-  [
-   "01:47",
-   "Clemens",
-   "My Christmas was great. So actually expected it to be somehow stressful because as I told you, but I'm going to repeat that because I think you have multiple students and won't remember everything. We were inviting over like 12 people from our family and this is for like in a city, in an apartment, 4 people here and 12 people being invited, like part of our family and then also the parents of my aunt, which yeah, are far related to me. Yeah, it's a really been pretty interesting and I really had so if you are like celebrating Christmas in such a big group there's there are even more presents under the Christmas tree yeah this was I really liked it and also we also came along pretty good."
-  ],
-  [
-   "02:59",
-   "Lewis",
-   "I like the energy of a big Christmas because when you have so many people you can go to one group another group some people are getting up to something else in another room and I quite enjoy it I'm from a large family so Christmas is always normally very interesting lots of shenanigans as we say shenanigans meaning like people gossiping and people catching up with what you did in the year oh nice nice and what did you eat what did you eat over Christmas."
-  ],
-  [
-   "03:40",
-   "Clemens",
-   "So first of all, we were preparing like some duck, but then we thought if we think about it for 14 people, no, 16, 14, 12 people, 16 people. Yeah, being invited and like the kitchen in our apartment is so we were normally or usually we would celebrate it in the house of my grandparents, which is very big outside the city. They are on the border to the on the border there like near the border of the city and it's not as dense there so you can have a big house and a big garden but we are in the central city where of course the apartments get smaller and smaller and more expensive per square meter and so we didn't have had like a lot of room for especially 16 people but what what did you ask me um what did."
-  ],
-  [
-   "04:55",
-   "Lewis",
-   "You what did you eat so i'm turning off the heating sorry i just realized yeah um what did you eat you ordered you were going to have duck but then you went into duck."
-  ],
-  [
-   "05:07",
-   "Clemens",
-   "Would have been a lot preparation with like this our small kitchen so we decided that everybody every family is going to brew bring one or two salads that would like feed their own and then if you just are allowed to eat from everyone then everybody would have like this salad this salad we had i think seven or eight salads then and sausages it's a it's very common here in germany that you just eat especially potato salad and sausages it's so typical for like there was like also a poll where you could vote what what did you eat for christmas like they are doing all this kind of stuff also in the german television it's i think they are still want to show us that we are a democracy and can vote and hear so yeah but and about 30% of German households are eating potato salad and sausages this typical food on Christmas evening."
-  ],
-  [
-   "06:24",
-   "Lewis",
-   "When I was in Germany on Christmas Eve we used to eat duck and chocolate sauce chocolate some kind of weird chocolate gravy or something something."
-  ],
-  [
-   "06:35",
-   "Clemens",
-   "You think this is chocolate sauce or was it like because we still have this cold like what do you call it in English wow."
-  ],
-  [
-   "06:50",
-   "Clemens",
-   "Actually I'm am gonna look it up because it's it's as specific like if you hospitals named Krankenhaus like sick people house but I actually don't know try or rose rose sauce I'd say gravy gravy yeah."
-  ],
-  [
-   "07:17",
-   "Lewis",
-   "Gravy yeah yeah yeah but what flavor gravy do you have what flavor."
-  ],
-  [
-   "07:24",
-   "Clemens",
-   "Yeah, mostly mushroom. Mushroom flavored. Okay. Like you do some champignons or sometimes I actually don't know what it is, what you name. It's just, you just say gravy flavored because it's here in Germany."
-  ],
-  [
-   "07:43",
-   "",
-   "(A part was left out here.)"
-  ],
-  [
-   "13:11",
-   "Lewis",
-   "In Germany, you have Helles, Weissbier, Dunkel, Dunkelweizen. What else do you have?"
-  ],
-  [
-   "13:30",
-   "Clemens",
-   "This is crazy. On Christmas Eve, I had the conversation like, it's just if you want anything different, you gotta move to Bavaria. Like it's because everything here is like centered around Pilsner and Helles. And I can also distinct from them like is it right."
-  ],
-  [
-   "14:14",
-   "Lewis",
-   "Distinguish."
-  ],
-  [
-   "14:15",
-   "Clemens",
-   "Distinguish. And if you want something different but this is why I had a great talk with my uncle and he explained yeah in this part of Germany you get this beer and this is like this and his favorite beer is like IPMs or something like this."
-  ],
-  [
-   "14:44",
-   "Lewis",
-   "IPAs. Indian Pale Ale."
-  ],
-  [
-   "14:48",
-   "Clemens",
-   "Yeah, Indian Pale Ale."
-  ],
-  [
-   "14:50",
-   "Lewis",
-   "Do you know why it's called Indian Pale Ale?"
-  ],
-  [
-   "14:53",
-   "Clemens",
-   "No."
-  ],
-  [
-   "14:55",
-   "Lewis",
-   "So the higher the alcohol content, the longer the beer will last. Okay. So when the British transported beer to India, they had to up the alcohol level so it survived a long voyage by ship. Thus, it got the name Indian Pale Ale. To designate the beer as it's worthy to be traveled by sea on that long distance. And that's why you'll get the more hops, more flavors, and higher alcohol content, so that it can survive the journey, which is delicious. I think it is a beautiful beer, but the beautiful thing, I think, about Bavarian beers is their cleanness and their simplicity. For example in the Indian pale ale it's just basically a fancy cup of tea right they're seasoning it so much they're putting so much hops in and it's easy to make Indian pale ale but the Bavarians they have little to hide behind very little and they produce beer that could be so bad because anything could go wrong it's quite a fragile process but they succeed amazingly at it and that's why Helles is my default favorite beer so wherever i am in the world it's great it's got the right water content to alcohol it's not overly fizzy it's a very day-to-day beer but my evening beer is a Dunkel because it's a bit more warmth i think it goes better in the evening but yes Indian pale ale and England makes obviously amazing Indian pale ale yeah."
-  ],
-  [
-   "16:58",
-   "Clemens",
-   "Yeah, wow, great. Yeah, you get you get so much to talk about."
-  ],
-  [
-   "17:07",
-   "Lewis",
-   "You know, I used to own pubs and cocktail bars."
-  ],
-  [
-   "17:13",
-   "Clemens",
-   "No, I didn't. You told me, told me that you had a restaurant in Italy, I think so."
-  ],
-  [
-   "17:22",
-   "Lewis",
-   "So I built, I used to build them across Europe and the Caribbean, but I owned them in Oxford and London. Yeah, so I would build them and sell them, build them and sell them, restaurants and bars, because I built the buildings anyway. So we have to put something inside. And I used to call, what's the company? Tegernseer every month. For years, I used to call Tegernseer and say, please, please ship your beer to me. And they said, sorry, we do not ship the beer out of the country. And I was like, one day they may say yes. But our default, in every single place I had, we always had Augustiner beer. Always."
-  ],
-  [
-   "18:13",
-   "Clemens",
-   "Always."
-  ],
-  [
-   "18:17",
-   "Lewis",
-   "Is it 0.5? 0.5 bottles?"
-  ],
-  [
-   "18:19",
-   "Clemens",
-   "I know all of your brands you are naming, and then there's Augustiner, and if you don't know it, this is a fast rising brand here in Germany because they came to Bavaria and Bavaria so like from the they came to Munich and were true Bavarians if you would say so and they said yeah we are here in Munich and Even though everybody's saying it, we don't like your beer. So they got on their journey and brew the best beer in the world. And this is their, like, not slogan, but their legacy. And right now, actually, they're like jumping from 20 million to 40 million per year. And actually, this is the favorite beer of my dad. He's is asking my uncle every time, like, because they only are like they are not even shipping their beer. They have their brewery. And for example, here also we have a big beer shop, but the owner, has a big what do you call it like the big cars where you transporter has a big transporter a."
-  ],
-  [
-   "19:50",
-   "Lewis",
-   "Van a lorry a van a big van a."
-  ],
-  [
-   "19:53",
-   "Clemens",
-   "Really big van or a truck yeah a real truck yeah."
-  ],
-  [
-   "19:59",
-   "Clemens",
-   "And then he drives down to munich to the brewery buys up the whole lot like he buys like multiple thousand liters and brings it to germany or not he everything is german he brings it to berlin to shop and this is crazy also because many breweries from like yeah munich only sell it locally because they want to keep the culture and also yeah they aren't sometimes they aren't as interested into profits even though every brewery wants to grow in these times the economy is still like okay this is another thing but here in Germany we still have huge problems that people are not willing to buy things so we are stuck behind 2019 as our best year ever in like yeah in power of buying now like purchasing."
-  ],
-  [
-   "21:07",
-   "Lewis",
-   "Purchasing power purchasing."
-  ],
-  [
-   "21:09",
-   "Clemens",
-   "Power right yes yes and this is crazy because yeah since 2019 a lot has happened and everything got more expensive but the people are buying less and less and i actually think it's great because you could i just bought if you know vintage it's like a big yes it's like i have this jacket here i bought from vintage and also like multiple this is also a package i'm i get busy here so actually more and more people are buying like second hand and i for also like climate change it's a great thing but like also our german brands are really because they have the minimum wage is all year by year increasing because the politics don't understand what economy means yeah politicians yeah it's difficult and now i'm turning like to a completely different topic yeah i actually wanted to mention that uh i really like also the beer culture and we should like ship internationally."
-  ],
-  [
-   "22:35",
-   "Lewis",
-   "I do agree. I do agree with taking these decisions. For example, beer doesn't travel well. Beer starts to, when it starts to travel, it actually isn't as good anymore. For example, my local brewery in Oxford, they have a set distance they will travel. So I do agree with Tegernseer, even though it pains me. But just to let you know, Augustiner, because I bought so much Augustiner in England and had it shipped over, they gave me a free trip. They, you know, so they paid for me and two other people. We came to München and they paid for us to have a day on the river on a raft with a German band you know, and a barrel of beer."
-  ],
-  [
-   "23:33",
-   "Clemens",
-   "What? Yeah."
-  ],
-  [
-   "23:35",
-   "Lewis",
-   "Yeah, yeah. On the Isar River. Yeah, we went down the Isar River."
-  ],
-  [
-   "23:41",
-   "Clemens",
-   "Yeah, great. Yeah, the Isar right. Great. Also remember the Isar. I actually from the source, I we rode by bike to the point where it's like connecting, merging with the Rhine or something like this, where it's merging. We drove the whole on the whole side of the river by bike and like this 200, 300 kilometers as a holiday. But we, the Isar is really great. Yeah."
-  ],
-  [
-   "24:22",
-   "Lewis",
-   "Canoed down the Isar once. I don't know how far we went, but we had to take the boats out of the Isar River to go over. There were power stations or something. But it was fantastic. What a great trip that was."
-  ],
-  [
-   "24:40",
-   "Clemens",
-   "Yeah, crazy that you've been invited by Augustiner and so on. Yeah."
-  ],
-  [
-   "24:45",
-   "Lewis",
-   "Yeah. Ayinger took us out to dinner but that was not in my company, that was in someone else's. The places we built sold 1% of all of Ayinger's beer. So because we built so many places, we sold 1% of Ayinger's beer one year, and they paid for a big dinner. Yeah. Crazy. Crazy."
-  ],
-  [
-   "25:10",
-   "Clemens",
-   "Wow."
-  ],
-  [
-   "25:11",
-   "Lewis",
-   "1%. I think it was the most or something like that for like a company our size or something like that. I can't quite remember, but it was good fun. And so it's a really good thing they did because I've never forgotten those companies and whatever place I built always has Ayinger Celebrator beer and Augustiner Helles. Always."
-  ],
-  [
-   "25:37",
-   "Clemens",
-   "Great. Wow. And wow. I didn't know."
-  ],
-  [
-   "25:46",
-   "Lewis",
-   "And it's rare in England."
-  ],
-  [
-   "25:49",
-   "Clemens",
-   "Yeah, you tell me such great stories."
-  ],
-  [
-   "25:55",
-   "",
-   "(A part was left out here.)"
-  ],
-  [
-   "33:44",
-   "Clemens",
-   "So I really like the stereotype and I actually don't know if this is real. So I'm just going to ask you if is this really a thing? Because some people that went to England or had an exchange, they tell me, yeah, it's real. So we have a problem and then let's have a cup of tea and think about. Oh, no."
-  ],
-  [
-   "34:07",
-   "Lewis",
-   "100%."
-  ],
-  [
-   "34:08",
-   "Clemens",
-   "Yeah. 100%. Is the tea actually still such an important social, like, role? Yes. Does it? Yes, yes."
-  ],
-  [
-   "34:19",
-   "Lewis",
-   "Now, it's either tea or beer. It's either tea or beer. So if you're, it depends on who you're with. In my life, it's normally more, uh, beer because, uh, of who I'm hanging around and stuff like that. And, but yes, it's absolutely the case that put on a cuppa, we say, put on a cuppa, put on the kettle and, uh, we think and we talk. And we wait. We like to wait more. English people are sleepy. They're very sleepy. If you go to London and you look at people in the underground, on the bus or at work, they're very docile. But English people love to be woken up, right? They're like not really concentrating. They're just going about their lives. So they need to be woken up. We say put into gear like a car, put into gear. It's just part of the English culture. My job in England is to wake them up. That was my job. So it was great fun. But yes, it is a thing I do not like about England, to be honest. And it's a thing that does not exist in Vietnam. Vietnam, they are go, go, go, go, go. Let's go. Let's make the money. Let's do the deal. Let's get the thing there. Let's just go. But the problem is they do it, you know, by any means here, by any means. But in England, you have to warm them up. You have to shake them. Come on. Get up. Get up. Come on. Let's go. You're alive, man. You're alive. Many cultures complain. Many cultures complain about working with the English. But it's not that bad. It's not that bad. Because our bureaucracy is not as bad as German bureaucracy. German bureaucracy, now I think I have 68 Preply students. 68, which is insane, right? It's bigger than two school classes, right? And so most of them are corporate students. And most of them report back to Germany. And so I work for a German company, and I like working for a German company. I think it's fantastic. Fantastic. Yeah, I think it's fantastic."
-  ],
-  [
-   "37:00",
-   "Clemens",
-   "And actually, your spelling is really great from German perspective. If you just implement these small German words, but everything, like from alcohol. Yeah, you are like an Englishman and not like American, but also fantastic. It sounds great."
-  ],
-  [
-   "37:22",
-   "Lewis",
-   "So when I was in Bavaria, my Bavarian counterparts, they said to me, do not speak English. We don't want to hear that English out of your mouth in a nice way. You know, Bavarians, they like to joke. I love it. And so actually, my colleagues' girlfriends and wives, they sat me down when I first got to Bavaria, and they taught me how to count, how to speak, what to say. So they were very, very good to me in Bavaria. And this was the wives and girlfriends, you know, we would go for a coffee, and they would teach me German. Which was amazing, absolutely amazing. And I got to learn it from Bavarians as well, which was really nice. But did I ever tell you so back to the bureaucracy, sorry. So sometimes in German dealings, they will reject workflow, right? So this is the way it's supposed to be done. Come to me when it's done. When it's set in the way, which is correct in a way, it's correct, right? It's like, don't waste my time. Have the paperwork correct, okay? But in some cultures, especially in Vietnam, they have the culture, and in England actually, of, I don't quite understand the paperwork, can you help me? So in England, you can go to another company and they will assist you. Right. Even if it's not complete in Vietnam, they do it to an extreme. Right. They'll prepare it for you in China. Actually, I've discovered they also do it as well. So some people who are not used to the German style, they complain about that. But in my eyes, you should have it properly done, to be professional, I think. And the good thing about working with German companies is the end product. The end product is amazing. In Europe, I think it's the best, right? When you work with Germans and everything is done correctly, the paperwork and the organization is long-lasting. Right. It continues. English companies, they're more volatile. But Germans, yourself, set your companies up to last. Right. But in England, we'll take the risk. That's how I feel about the difference. So don't be easy on Europeans. Never be easy. Keep the standard. It's great. It's absolutely great. But I had to work to extreme deadlines in England. So my deadlines were every day. So I couldn't be late. In fact, I was always early or I just slept at work. It was just easier because we had to be perfect, right? It was too critical. Things were too critical. Just a bit of fun. You know, I enjoy it. I like the pressure. Now, if you work in a high pressure environment when you're young, everything else is easy. You can work anywhere else and it's just like, whatever, whatever. I know what it's like to live in the office, just to make sure that every detail is done so the clients, my boss, the owner, my coworkers, it's done. The work is 100% double check, double check, double check, signed off. And preemptively solving problems is a great, great feeling, great feeling. Yeah. So what do you have planned for Let me show you something. I actually had something planned for today, but actually we'll do it next time. But yeah. How do you feel about you're coming to your last year of normal school? Is that correct? So you're in final, no, no, it's slightly different, I think, in Germany. So you still got two more years after this? Yeah."
-  ],
-  [
-   "41:47",
-   "Clemens",
-   "So it's pretty difficult. I have one and a half years, actually. So the last two years started in summer because you actually get the school, like the year shift of school. You get it in summer and the year shift for like date is in winter, like New Year's Eve. But actually, it's like you have, you have like primary school and then you get something like two years of high school. Actually. I don't know the terms from like English perspective, only the like the, American perspective because I'm turning when I'm graduate or like getting the first certificate high school certificate I'm turning 18 and I don't actually know how it's like very different in England or like well."
-  ],
-  [
-   "42:47",
-   "Lewis",
-   "The way it works is technically school finishes at 16 technically but it doesn't really you you finish secondary school at 16 and we call it sixth form sixth form is the two years that I believe you are in now it's mandatory it's mandatory now in England it wasn't when I was younger but in those two years you prepare for university or if you couldn't get the grades you would go to a technical school or if you wanted to go to do something else you would have to do something else but we call it sixth form or secondary higher education something like that."
-  ],
-  [
-   "43:28",
-   "Clemens",
-   "Yeah yeah it's like also it's similar in Austria and Switzerland like you get like and you in Germany you get the Abitur it's called Abitur and in Austria it's the Matura and like it's get a name but it's called like what do you call it like it's like I actually don't want to just translate it but it feels name is like a short shortcoming you know if you shorten a word like to."
-  ],
-  [
-   "44:14",
-   "Lewis",
-   "Abbreviation abbreviation when you shorten it to letters abc."
-  ],
-  [
-   "44:20",
-   "Clemens",
-   "Australian broadcasting company yeah uh."
-  ],
-  [
-   "44:23",
-   "Lewis",
-   "Abbreviation."
-  ],
-  [
-   "44:26",
-   "Clemens",
-   "Or bbc british okay abbreviation i will i gotta remember this like also look it up uh in the transcript."
-  ],
-  [
-   "44:37",
-   "Lewis",
-   "Because absolutely i changed the transcript as well by the way so transcript put this at the top yeah yeah it will remember yeah i spent the whole day changing the transcript how it works to make it easier but anyway you'll see."
-  ],
-  [
-   "44:54",
-   "Clemens",
-   "So it means like you are, you are prepared for work and also prepared for university. It's just this is what it's called. And you are like mature enough actually this is the direct translation, but I'd say that yeah, after this, university will come. And what is actually the difference between college and university? Isn't it the same?"
-  ],
-  [
-   "45:24",
-   "Lewis",
-   "In America, it's the same. In America. In England, college is lower. So in England, sixth form is when you stay at the school. Okay. And you do what you're doing now. College is a separate place and they do not do degrees, but they do many things, many, many things. And anyone can go, a 50-year-old, a 60-year-old. Have you seen? Oh, no, no, that's a bad example. But anyone can go to the college. Normally, students who do not perform well in school to stay on will go to college. But it doesn't mean that college is a bad place because adults might go there to become chefs or they might go there to do something they can't do at their school. For example, my sister had to go to college because she was doing art history and our school did not have a fine arts program. We had a huge arts program but not a fine arts, so she had to do an extra year to do fine arts to go to university. Yeah, but college is lower. It's not the same level in England. In America, they call university college. Right. It's the same thing."
-  ],
-  [
-   "46:43",
-   "Clemens",
-   "Yeah, yeah, now I get it. Yeah, and actually now I can go like if I'm I finished these 2 years or like now they are on one and a half years, then I go to can go to university and this will will be great. I actually don't know what I'm going to study, but just just be surprised. Well."
-  ],
-  [
-   "47:07",
-   "Lewis",
-   "Just remember when you're choosing your options that it's probably very likely that you can go to an English university, you know, if you ever wanted to do that, because they're adding the new laws, right, through the EU. So they're making it possible for European students to go to the universities, just in case you wanted to go to a Russell Group, you know, the Russell Group universities."
-  ],
-  [
-   "47:35",
-   "Clemens",
-   "Yeah, yeah, yeah. Erasmus program, yeah, Germany. Oh, awesome. The thing is, it's like a bit funny that, like, you actually also, I think so, see the irony how the British Brexit, they left the EU and now they are all deciding, all the contracts and we, and I think actually that this is, has been like like some kind of smart decision in the vision of like you get the benefits through contracts but the or this other stuff you don't have to like be part in it but i think still think that the brexit was a bad decision and it was like also only pushed by populists yeah popularism or popularism yeah."
-  ],
-  [
-   "48:34",
-   "Lewis",
-   "Yes populism um i agree with you completely i wish i think if england had stayed i wouldn't have left germany to be fair um i would have stayed but um we will see what's going on andy burnham the prime minister he's being very naughty we say he doesn't have a mandate so we didn't vote for him he replaced the prime minister and he's stepping too much so the king had to have a conversation with him the other day yo andy come to my crib and he did it really happened and he's trying to dismantle england too much and no one voted for it no one voted so this is a huge problem and so we're probably going to have an election soon another."
-  ],
-  [
-   "49:36",
-   "Clemens",
-   "Sounds difficult wow yeah."
-  ],
-  [
-   "49:39",
-   "Lewis",
-   "Um but we'll see i mean i think it's a good idea that young people should be able to move between Europe and England."
-  ],
-  [
-   "49:51",
-   "Clemens",
-   "Yeah, I really like. Yeah, great. Especially for young people."
-  ],
-  [
-   "49:56",
-   "Lewis",
-   "In my experience, I speak to young English people. Not so much now, obviously. But I speak to them, and they didn't have the ability to work or live or study in Europe. And it's insane. So they don't have that connection with the mainland that I did and my other friends. And so they're like, wow, you lived in Europe. And I'm like, yeah, because it was just so normal. And so it's a big disadvantage because they're missing out on all these interesting things and understanding, you know, the great things of other cultures in Europe. And it's a big shame. And vice versa. You know, as well, there's so much you can get from studying in Oxford, for example, because Oxford is a true university town, like Jena. Have you ever been to Jena?"
-  ],
-  [
-   "50:53",
-   "Clemens",
-   "Yeah."
-  ],
-  [
-   "50:54",
-   "Lewis",
-   "That's crazy. And so Oxford, you're surrounded by people who are trying to be better, right? It's very rare that you'll meet someone who's not at university. And so it has a great vibe and you're in a great atmosphere. Munich doesn't quite have that, right? Munich has the university area, if I remember correctly, but the city isn't all encompassing, right? It's not all encompassing student, because it's not what Munich's about. But that's what's great about Cambridge and Oxford. You're just in that. Everybody is studying and trying to be better and just the, yeah, it's fantastic. There's nothing better than being in a pub in Oxford and discussing people's work, right? It's fantastic. Yeah. Yeah."
-  ],
-  [
-   "51:49",
-   "Clemens",
-   "Yeah. Sounds also really great."
-  ],
-  [
-   "51:53",
-   "Lewis",
-   "Actually, we'll have to do it next time because I think you'll like it, but I'll still show it to you quickly. Here we go. Let me share the screen. I actually built a game for us, to talk, a conversation game. It's based around battleships, but we'll do it next time. We play it ourselves. So for example, and I made it on a server. So for example, I'll send you the link now. And you play on your computer and I play on mine. And it's a conversation game. So here we go. Oh, wow."
-  ],
-  [
-   "52:39",
-   "Clemens",
-   "Wow. Oh, yeah. A1, yeah, I know this. Thinking, wow. Yeah."
-  ],
-  [
-   "52:48",
-   "Lewis",
-   "Yeah. And so, yeah. And next time we'll do this exercise. And what it is, is it's got live news. So it's built on the news of at the moment. So next time we can see, as you can see, it has the source there as well. So we can talk about very, very current topics as well. If you miss a ship, if you miss a ship."
-  ],
-  [
-   "53:29",
-   "Clemens",
-   "Yeah, yeah. This is great. Wow. Yeah. Yeah. I think this is great. I'm looking forward to the next lesson. Wow. Exactly."
-  ],
-  [
-   "53:35",
-   "Lewis",
-   "Exactly. Yeah. I thought today, because we're, you know, Christmas, lots of things happening. And the next lesson, we'll go straight into this. So we're sort of ready. As well. Cool, cool, cool. Well, yeah, yeah. Are you meeting your friends today? Sorry. Are you going to catch up with your friends today?"
-  ],
-  [
-   "53:51",
-   "Clemens",
-   "Yeah, I'm, so Christmas days, actually, it would have been illegal to have this lesson if you had German worker rights. Like, these are holidays and strictly Christmas holidays and some of them are blocked for like normal working. Yeah, you aren't allowed to, yeah, but therefore I'm not as busy as usual this tomorrow, this morning I was like running with the running group where my parents met 20 years ago. It was really great. Yeah, and I really like it. So holidays really came after a really stressful phase of like many exams and I'm actually after two months or three months of only stress, I got to relief some stress and just enjoy that I actually have no appointments. I just can go. I don't have to go. It's great."
-  ],
-  [
-   "55:15",
-   "Lewis",
-   "See you next week, but enjoy your week. Take care."
-  ],
-  [
-   "55:22",
-   "Clemens",
-   "Thank you, you too, and have a nice new year. I think, are we going to meet in 2026 again? No, I think are we? No."
-  ],
-  [
-   "55:32",
-   "Lewis",
-   "No, you're right. You're right. Yeah, have a great New Year's Eve. Have a great New Year's Eve. Yeah, you too. And New Year."
-  ],
-  [
-   "55:39",
-   "Clemens",
-   "And see you then. See you then."
-  ],
-  [
-   "55:46",
-   "Lewis",
-   "Likewise. I wish you the best. All the best. All the best, yes, exactly, exactly. Take care, Clemens. Take care. Ciao. Bye, you too."
-  ]
- ],
- "links": [
-  [
-   "Lesson: 19 December",
-   "lesson_12-19-2026.html"
-  ],
-  [
-   "Lesson: 13 December",
-   "lesson_12-13-2026.html"
-  ],
-  [
-   "Lesson: 28 November",
-   "lesson_11-28-2026.html"
-  ],
-  [
-   "Lesson: 21 November",
-   "lesson_11-21-2026.html"
-  ],
-  [
-   "Lesson: 14 November",
-   "lesson_11-14-2026.html"
-  ],
-  [
-   "Lesson: 24 October",
-   "lesson_10-24-2026.html"
-  ],
-  [
-   "All lessons and games",
-   "archive.html"
-  ]
- ]
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Clemens's Peaceful English Sanctuary | Latest Lesson Transcript & Vocabulary</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Literary Serif), Plus Jakarta Sans (Soft Modern UI), JetBrains Mono (Timestamps & IPA) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: {
+              50: '#fbf9f5',
+              100: '#f6f1e7',
+              200: '#ede3d1',
+              300: '#dfd0b5',
+              400: '#cbb38e',
+              500: '#b6966b',
+            },
+            autumn: {
+              50: '#fcf6f0',
+              100: '#f7e9db',
+              200: '#eed0b5',
+              300: '#e2b086',
+              400: '#d38c57',
+              500: '#be6f38',
+              600: '#a3582b',
+              700: '#854524',
+              800: '#6c3921',
+            },
+            sage: {
+              50: '#f4f7f5',
+              100: '#e4ece7',
+              200: '#cadad1',
+              300: '#a5bfb1',
+              400: '#7b9f8d',
+              500: '#5b826f',
+              600: '#476858',
+              700: '#3a5448',
+              800: '#30443b',
+            },
+            slatewarm: {
+              700: '#3d4441',
+              800: '#2b312e',
+              900: '#1e2321',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP for Gentle Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Popper & Tippy.js for Interactive Vocabulary Explanations -->
+  <script src="https://unpkg.com/@popperjs/core@2"></script>
+  <script src="https://unpkg.com/tippy.js@6"></script>
+  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/shift-away.css" />
+
+  <!-- Canvas Confetti for Gentle Practice Encouragement -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #f9f6f0;
+      --bg-card: rgba(255, 253, 249, 0.90);
+      --bg-subcard: rgba(255, 255, 255, 0.94);
+      --border-soft: #e6decb;
+      --border-accent: #d9c8b0;
+      --text-main: #2b312e;
+      --text-muted: #5c6660;
+      --grad-1: rgba(238, 208, 181, 0.42);
+      --grad-2: rgba(202, 218, 209, 0.48);
+      --grad-3: rgba(246, 241, 231, 0.70);
+    }
+
+    body[data-theme="winchester"] {
+      --bg-base: #f3f6f5;
+      --bg-card: rgba(252, 254, 253, 0.91);
+      --bg-subcard: rgba(255, 255, 255, 0.95);
+      --border-soft: #d7e2dc;
+      --border-accent: #b8ccc2;
+      --text-main: #26312d;
+      --text-muted: #52635c;
+      --grad-1: rgba(202, 218, 209, 0.50);
+      --grad-2: rgba(219, 228, 238, 0.48);
+      --grad-3: rgba(244, 240, 230, 0.55);
+    }
+
+    body[data-theme="twilight"] {
+      --bg-base: #f5efe6;
+      --bg-card: rgba(253, 249, 242, 0.92);
+      --bg-subcard: rgba(255, 252, 247, 0.96);
+      --border-soft: #e2d2be;
+      --border-accent: #cfaea0;
+      --text-main: #2d2622;
+      --text-muted: #665850;
+      --grad-1: rgba(226, 176, 134, 0.36);
+      --grad-2: rgba(214, 196, 176, 0.42);
+      --grad-3: rgba(235, 220, 202, 0.55);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 8% 5%, var(--grad-1) 0px, transparent 52%),
+        radial-gradient(at 92% 18%, var(--grad-2) 0px, transparent 52%),
+        radial-gradient(at 50% 88%, var(--grad-3) 0px, transparent 58%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background-color 0.5s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .sanctuary-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 36px -10px rgba(91, 130, 111, 0.08), 0 4px 14px -3px rgba(43, 49, 46, 0.04);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sanctuary-subcard {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px -4px rgba(43, 49, 46, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    /* Inline Vocabulary Highlight in Transcript */
+    .vocab-mark {
+      display: inline-block;
+      background: linear-gradient(120deg, rgba(226, 176, 134, 0.25) 0%, rgba(165, 191, 177, 0.28) 100%);
+      border-bottom: 2px dashed #a3582b;
+      color: #5b3216;
+      font-weight: 600;
+      padding: 0px 5px;
+      margin: 0 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .vocab-mark:hover, .vocab-mark.active-vocab {
+      background: linear-gradient(120deg, rgba(190, 111, 56, 0.25) 0%, rgba(91, 130, 111, 0.32) 100%);
+      border-bottom-style: solid;
+      border-bottom-color: #476858;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(163, 88, 43, 0.14);
+    }
+
+    body.hide-vocab-highlights .vocab-mark {
+      background: transparent !important;
+      border-bottom: none !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Note-taker fix badge */
+    .asr-fix-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7f5;
+      color: #476858;
+      border: 1px solid #cadad1;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    body.hide-asr-fixes .asr-fix-pill {
+      display: none !important;
+    }
+
+    /* Custom Tippy Tooltip Theme: Peaceful Autumn */
+    .tippy-box[data-theme~='autumn-sanctuary'] {
+      background-color: #fffdf9;
+      color: #2b312e;
+      border: 1px solid #dfd0b5;
+      border-radius: 1rem;
+      box-shadow: 0 20px 38px -8px rgba(61, 68, 65, 0.16), 0 6px 16px -4px rgba(163, 88, 43, 0.08);
+      padding: 0.35rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='top'] > .tippy-arrow::before {
+      border-top-color: #dfd0b5;
+    }
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='bottom'] > .tippy-arrow::before {
+      border-bottom-color: #dfd0b5;
+    }
+
+    /* Highlight pulse when jumping to a transcript line */
+    @keyframes gentleGlow {
+      0% { background-color: rgba(226, 176, 134, 0.45); transform: scale(1.005); }
+      50% { background-color: rgba(165, 191, 177, 0.38); }
+      100% { background-color: transparent; transform: scale(1); }
+    }
+    .turn-highlight-flash {
+      animation: gentleGlow 2.8s ease-out;
+    }
+
+    @media print {
+      .no-print, #autumn-breeze-canvas { display: none !important; }
+      body { background: #fff !important; }
+      .sanctuary-card, .sanctuary-subcard { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body data-theme="kensington" class="font-sans antialiased min-h-screen selection:bg-autumn-200 selection:text-slatewarm-900 relative">
+
+  <!-- CALMING AUTUMN BREEZE CANVAS OVERLAY -->
+  <canvas id="autumn-breeze-canvas" class="fixed inset-0 pointer-events-none z-20 opacity-80"></canvas>
+
+  <!-- STICKY PEACEFUL NAVIGATION & ATMOSPHERE BAR -->
+  <header class="sticky top-0 z-40 border-b border-[#e6decb]/90 bg-[#fbf9f5]/85 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="brand-initial" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-600 via-sage-500 to-autumn-500 flex items-center justify-center text-white font-serif text-xl font-bold shadow-sm">
+          D
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="brand-title" class="font-serif font-bold text-lg sm:text-xl tracking-tight text-slatewarm-900">Diego's Peaceful English Sanctuary</span>
+            <span id="brand-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-sage-100 text-sage-800 border border-sage-200">
+              Lesson 02 • The 16-Second Pitch, Economic Debate, Two Truths and a Lie & Game of Life
+            </span>
+          </div>
+          <p id="brand-subtitle" class="text-[11px] text-stone-500 hidden md:block">A calm, tidy space with your corrected lesson transcript, timestamps, and flagged vocabulary</p>
+        </div>
+      </div>
+
+      <!-- Calming Atmosphere Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-white/90 border border-[#dfd0b5] rounded-xl px-2.5 py-1 shadow-sm">
+          <button id="soundscape-btn" onclick="toggleSoundscape()" class="flex items-center gap-1.5 text-xs font-semibold text-sage-700 hover:text-sage-900 transition px-1.5 py-0.5 rounded-lg">
+            <i data-lucide="wind" class="w-3.5 h-3.5 text-autumn-600"></i>
+            <span id="soundscape-label">London Breeze Audio: Off</span>
+          </button>
+          <select id="soundscape-preset" onchange="changeSoundscapePreset(this.value)" class="text-[11px] bg-parchment-50 border border-parchment-200 rounded-lg px-1.5 py-0.5 text-stone-700 focus:outline-none">
+            <option value="breeze">🍂 Kensington Breeze</option>
+            <option value="rain">🌧️ Soft London Rain</option>
+            <option value="study">🕯️ Warm Study Hearth</option>
+          </select>
+          <input id="soundscape-volume" type="range" min="0.05" max="0.6" step="0.05" value="0.22" oninput="updateSoundscapeVolume(this.value)" class="w-14 accent-sage-600 cursor-pointer hidden sm:block" />
+        </div>
+
+        <button id="leaves-toggle-btn" onclick="cycleLeafBreeze()" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-autumn-50 border border-[#dfd0b5] text-xs font-medium text-stone-700 flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="leaf" class="w-3.5 h-3.5 text-autumn-600"></i>
+          <span id="leaves-label" class="hidden sm:inline">Leaves: Gentle</span>
+        </button>
+
+        <div class="flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl px-2 py-1 shadow-sm text-xs">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage-600"></i>
+          <button onclick="setVoiceRate(0.85)" id="rate-slow" class="px-1.5 py-0.5 rounded-md text-[11px] text-stone-600 hover:bg-parchment-100 transition">0.85×</button>
+          <button onclick="setVoiceRate(1.0)" id="rate-normal" class="px-1.5 py-0.5 rounded-md text-[11px] bg-sage-600 text-white font-semibold transition">UK 1×</button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl p-1 text-[11px] shadow-sm">
+          <button onclick="setThemeMood('kensington')" id="theme-kensington" class="px-2 py-0.5 rounded-lg bg-autumn-100 text-autumn-800 font-semibold transition">Bath Stone</button>
+          <button onclick="setThemeMood('winchester')" id="theme-winchester" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Winchester Mist</button>
+          <button onclick="setThemeMood('twilight')" id="theme-twilight" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Warm Study</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 relative z-10">
+
+    <!-- HERO BANNER -->
+    <section class="sanctuary-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-8 space-y-3.5">
+          <div id="hero-meta-pill" class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sage-100/90 border border-sage-200 text-sage-800 text-xs font-medium"></div>
+          <h1 id="hero-heading" class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slatewarm-900 leading-[1.16]"></h1>
+          <p id="hero-intro" class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-3xl"></p>
+        </div>
+
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div onclick="switchTab('transcript')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-duration">Full Dialogue Log</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Full Transcript</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Every turn tidied with inline vocab & timestamps</p>
+          </div>
+          <div onclick="switchTab('vocab')" class="cursor-pointer p-4 rounded-2xl bg-sage-50/95 border border-sage-200 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700" id="stat-vocab-count">52 Items</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Vocabulary & Idioms</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">B2–C2 words, UK audio & Spanish equivalents</p>
+          </div>
+          <div onclick="switchTab('fixes')" class="cursor-pointer p-4 rounded-2xl bg-autumn-50/95 border border-autumn-200 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-fixes-count">12 Fixes</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Note-Taker Fixes</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Sorted speech-to-text errors & 6 phrasing polishes</p>
+          </div>
+          <div onclick="switchTab('places')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700">Masterclass</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Topics & Practice</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Stage breakdowns, flashcards & quiz</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-TAB NAVIGATION BAR -->
+    <nav class="sanctuary-card rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+        <button onclick="switchTab('transcript')" id="tab-btn-transcript" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm">
+          <i data-lucide="message-square-quote" class="w-4 h-4"></i>
+          <span>1. Lesson Transcript & Inline Vocab</span>
+        </button>
+        <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="book-marked" class="w-4 h-4 text-autumn-600"></i>
+          <span>2. Vocabulary Dictionary</span>
+        </button>
+        <button onclick="switchTab('fixes')" id="tab-btn-fixes" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
+          <span>3. Note-Taker Fixes & Natural Strengths</span>
+        </button>
+        <button onclick="switchTab('places')" id="tab-btn-places" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="landmark" class="w-4 h-4 text-autumn-600"></i>
+          <span>4. Masterclass Topics & Strategy</span>
+        </button>
+        <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="coffee" class="w-4 h-4 text-sage-600"></i>
+          <span>5. Peaceful Practice</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: FULL LESSON TRANSCRIPT -->
+    <section id="tab-panel-transcript" class="tab-panel space-y-6">
+      <div class="sanctuary-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-sage-700 font-semibold">Interactive Conversation Transcript</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-0.5">
+              Our Speaking Workshop — With Vocabulary Explained Right In Context
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <input id="transcript-search" type="text" oninput="filterTranscript()" placeholder="Search transcript or time..." class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 focus:outline-none w-48" />
+            <select id="speaker-filter" onchange="filterTranscript()" class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">Both Speakers</option>
+              <option value="Clemens" id="opt-student-speaker">Clemens's Turns Only</option>
+              <option value="Louie">Louie Only</option>
+            </select>
+            <button onclick="toggleVocabHighlights()" id="btn-toggle-highlights" class="px-3 py-1.5 rounded-xl bg-autumn-100 text-autumn-800 border border-autumn-300 text-xs font-semibold">
+              <span>Vocab Highlights: On</span>
+            </button>
+            <button onclick="toggleAsrBadges()" id="btn-toggle-asr" class="px-3 py-1.5 rounded-xl bg-sage-100 text-sage-800 border border-sage-300 text-xs font-semibold">
+              <span>Note-Taker Fixes: Visible</span>
+            </button>
+          </div>
+        </div>
+        <div id="chapter-pills-bar" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-4" id="transcript-stream-container"></div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <div class="sanctuary-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-autumn-500 space-y-4 shadow-sm" id="vocab-inspector-card">
+            <div class="flex items-center justify-between gap-2 border-b border-[#e6decb] pb-3">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-autumn-700 font-semibold flex items-center gap-1.5">
+                <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
+                Vocabulary Spotlight
+              </span>
+              <span id="insp-time" class="px-2.5 py-0.5 rounded-full bg-parchment-100 border border-parchment-300 font-mono text-xs text-stone-700">🕒 00:00</span>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="insp-word" class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Select a word</h3>
+                <button id="insp-audio-btn" onclick="speakWord('Welcome')" class="p-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 transition shrink-0">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                <span id="insp-ipa" class="text-xs font-mono text-stone-500"></span>
+                <span id="insp-pos" class="px-2 py-0.5 text-[11px] rounded-md bg-parchment-100 text-stone-700 font-medium"></span>
+                <span id="insp-level" class="px-2 py-0.5 text-[11px] rounded-md bg-autumn-100 text-autumn-800 font-mono font-semibold"></span>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-parchment-50 border border-parchment-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-stone-500">Meaning & Nuance</div>
+              <p id="insp-def" class="text-xs sm:text-sm text-slatewarm-800 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sage-50/80 border border-sage-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-sage-700">How It Was Used in Our Lesson</div>
+              <p id="insp-quote" class="text-xs italic text-stone-700 leading-relaxed"></p>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-xs border-t border-[#e6decb]">
+              <span class="text-stone-500" id="insp-l1-label">🇪🇸 Conexión en español:</span>
+              <span id="insp-l1" class="font-semibold text-sage-800"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY DICTIONARY -->
+    <section id="tab-panel-vocab" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-autumn-700 font-semibold">Timestamped Lexicon</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-1">Vocabulary, Idioms & Expressions</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="vocab-search" type="text" oninput="renderVocabGrid()" placeholder="Search word, meaning, time..." class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 w-52" />
+            <select id="vocab-level-filter" onchange="renderVocabGrid()" class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">All Levels (B2–C2)</option>
+              <option value="C2">C2 Mastery</option>
+              <option value="C1">C1 Advanced</option>
+              <option value="B2">B2 Upper-Intermediate</option>
+            </select>
+          </div>
+        </div>
+        <div id="vocab-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTE-TAKER FIXES & GENTLE NOTES -->
+    <section id="tab-panel-fixes" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Your Natural Strengths & Gentle Phrasing Polishes</h2>
+        <div class="p-5 rounded-2xl bg-sage-50/90 border border-sage-200 space-y-3">
+          <div class="font-serif font-bold text-xl text-sage-800">Expressions You Used Naturally & Accurately Today</div>
+          <div id="student-strengths-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="gentle-polishes-grid"></div>
+      </div>
+
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">How We Sorted Out the Automated Note-Taker's Spelling Mistakes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="asr-fixes-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MASTERCLASS TOPICS -->
+    <section id="tab-panel-places" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Masterclass Frameworks & Strategic Breakdowns</h2>
+        <div id="cultural-places-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PEACEFUL PRACTICE -->
+    <section id="tab-panel-practice" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Gentle Vocabulary Flashcards</h3>
+            <span id="fc-counter" class="text-xs font-mono text-stone-500">Card 1</span>
+          </div>
+          <div onclick="flipFlashcard()" class="cursor-pointer sanctuary-subcard rounded-2xl p-7 min-h-[240px] flex flex-col items-center justify-center text-center space-y-3 border-2 border-[#dfd0b5] hover:border-autumn-400 transition select-none">
+            <span id="fc-badge" class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-mono"></span>
+            <h4 id="fc-front-title" class="font-serif text-3xl font-bold text-slatewarm-900"></h4>
+            <p id="fc-sub" class="text-xs sm:text-sm text-stone-600 max-w-md leading-relaxed"></p>
+            <div id="fc-back-details" class="hidden space-y-2 pt-2 border-t border-parchment-200 w-full">
+              <p id="fc-quote" class="text-xs italic text-sage-800"></p>
+              <p id="fc-l1" class="text-xs font-semibold text-autumn-700"></p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-xs font-semibold text-stone-700 transition">← Previous</button>
+            <button onclick="speakCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-xs font-semibold text-sage-800 transition">🔊 Listen (UK)</button>
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-xs font-semibold text-white transition">Next →</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Match the Concept to Our Lesson</h3>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-mono font-semibold">0 Completed</span>
+          </div>
+          <div id="quiz-container" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- 3 Thoughtful Conversation Prompts -->
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="flex items-center gap-2 text-autumn-800 font-serif font-bold text-2xl">
+          <i data-lucide="coffee" class="w-5 h-5 text-autumn-600"></i>
+          <span>3 Thoughtful Conversation Prompts for Clemens (For Next Lesson)</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-sage-500">
+            <span class="text-[11px] font-mono uppercase text-sage-700 font-semibold">Prompt 01 • The 16-Second Elevator Pitch</span>
+            <h4 class="font-serif font-bold text-lg text-slatewarm-900">Concise Persuasion Under Pressure</h4>
+            <p class="text-stone-600 leading-relaxed">
+              Pick a workplace proposal, audio tech upgrade, or public policy idea. Set a 16-second timer and pitch your argument directly, anchoring your points around tangible citizen impact (quality of life), concrete actions, and measurable outcomes.
+            </p>
+          </div>
+          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-autumn-500">
+            <span class="text-[11px] font-mono uppercase text-autumn-700 font-semibold">Prompt 02 • Conceptual Nuance</span>
+            <h4 class="font-serif font-bold text-lg text-slatewarm-900">Distinguishing Near-Synonyms</h4>
+            <p class="text-stone-600 leading-relaxed">
+              Practice explaining the delicate boundary between two related philosophical or emotional states without using their direct names (e.g., <em>Knowledge</em> vs. <em>Wisdom</em>, <em>Ambition</em> vs. <em>Contentment</em>, or <em>Love</em> vs. <em>Attachment</em>). Highlight who benefits and where superficiality ends.
+            </p>
+          </div>
+          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-sage-500">
+            <span class="text-[11px] font-mono uppercase text-sage-700 font-semibold">Prompt 03 • Storytelling with Suspense</span>
+            <h4 class="font-serif font-bold text-lg text-slatewarm-900">The Strategic Narrative Twist</h4>
+            <p class="text-stone-600 leading-relaxed">
+              Recount a surprising real-life experience (such as your Mallorca wedding encounter or meeting FC Barcelona staff). Structure your narrative so that the surprising identity or unexpected outcome is withheld until the very last sentence to build maximum curiosity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const LESSON_CONFIG = {
+      studentName: "Clemens",
+      lessonNumber: "Latest Lesson",
+      lessonDate: "January 2, 2027",
+      lessonSubtitle: "Krisp AI Synced Transcript • 130 Turns • 8 Key Vocabulary Items",
+      l1FlagAndLabel: "🇩🇪 Auf Deutsch:",
+      heroHeadingHtml: `Welcome, Clemens — Your <span class="text-autumn-700 italic font-semibold">Peaceful Sanctuary</span> for English Reflection`,
+      heroIntroText: "Here is your tidy transcript from January 2, 2027 with exact timestamps and 8 flagged B2–C2 vocabulary items ready for review.",
+      defaultSpotlightKey: "perspective"
+    };
+
+    const VOCAB_DB = {
+    "perspective":  {
+                        "word":  "perspective",
+                        "ipa":  "/pəˈspek.tɪv/",
+                        "pos":  "noun",
+                        "level":  "B2",
+                        "cat":  "abstract",
+                        "def":  "A particular way of viewing or thinking about a situation.",
+                        "quote":  "Speaker 1 (11:49): \"So they selected by like actually you had to, do you know the Cooper test? No. It\u0027s like a 12-minute run and in these 12 minutes you have to...\"",
+                        "es":  "perspective",
+                        "turnId":  "turn-39",
+                        "time":  "11:49"
+                    },
+    "absolutely":  {
+                       "word":  "absolutely",
+                       "ipa":  "/ˌæb.səˈluːt.li/",
+                       "pos":  "adverb",
+                       "level":  "B2",
+                       "cat":  "emotions",
+                       "def":  "Completely and without any doubt.",
+                       "quote":  "Louie (14:46): \"Yeah, absolutely. Yeah. Here we go. Let me resize this window. It\u0027s like to be a group, but you, um, You share something.\"",
+                       "es":  "absolutely",
+                       "turnId":  "turn-46",
+                       "time":  "14:46"
+                   },
+    "actually":  {
+                     "word":  "actually",
+                     "ipa":  "/ˈæk.tʃu.ə.li/",
+                     "pos":  "adverb",
+                     "level":  "B2",
+                     "cat":  "abstract",
+                     "def":  "In fact or really—often used to clarify or gently correct.",
+                     "quote":  "Speaker 1 (00:53): \"Yeah. Because there are like lighting like actual bombs here. So we call them ball bombs. Yeah, they are supposed to be shot into the sky, s...\"",
+                     "es":  "actually",
+                     "turnId":  "turn-9",
+                     "time":  "00:53"
+                 },
+    "complicated":  {
+                        "word":  "complicated",
+                        "ipa":  "/ˈkɒm.plɪ.keɪ.tɪd/",
+                        "pos":  "adjective",
+                        "level":  "B2",
+                        "cat":  "abstract",
+                        "def":  "Involving many parts or details and difficult to understand.",
+                        "quote":  "Speaker 1 (49:21): \"Yeah, it\u0027s, yeah, so the political situation is pretty complicated here. And also with like the state government of Berlin, they are yeah, t...\"",
+                        "es":  "complicated",
+                        "turnId":  "turn-123",
+                        "time":  "49:21"
+                    },
+    "experience":  {
+                       "word":  "experience",
+                       "ipa":  "/ɪkˈspɪə.ri.əns/",
+                       "pos":  "noun",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "Knowledge or skill gained from doing something over time.",
+                       "quote":  "Speaker 1 (00:53): \"Yeah. Because there are like lighting like actual bombs here. So we call them ball bombs. Yeah, they are supposed to be shot into the sky, s...\"",
+                       "es":  "experience",
+                       "turnId":  "turn-9",
+                       "time":  "00:53"
+                   },
+    "situation":  {
+                      "word":  "situation",
+                      "ipa":  "/ˌsɪtʃ.uˈeɪ.ʃən/",
+                      "pos":  "noun",
+                      "level":  "B2",
+                      "cat":  "abstract",
+                      "def":  "The set of conditions and facts at a particular time and place.",
+                      "quote":  "Speaker 1 (08:46): \"Yeah, but you also don\u0027t get them like the mountains for skiing, like back then when climate change wasn\u0027t in this bad situation, I\u0027d say, a...\"",
+                      "es":  "situation",
+                      "turnId":  "turn-29",
+                      "time":  "08:46"
+                  },
+    "appreciate":  {
+                       "word":  "appreciate",
+                       "ipa":  "/əˈpriː.ʃi.eɪt/",
+                       "pos":  "verb",
+                       "level":  "B2",
+                       "cat":  "emotions",
+                       "def":  "To recognize the value of something or feel grateful for it.",
+                       "quote":  "Speaker 1 (22:55): \"Yeah, so you gotta have a degree and nowadays because we have a such a huge, huge shortage, you don\u0027t even need a teacher degree. If you are...\"",
+                       "es":  "appreciate",
+                       "turnId":  "turn-65",
+                       "time":  "22:55"
+                   },
+    "fair-enough":  {
+                        "word":  "fair enough",
+                        "ipa":  "/feər ɪˈnʌf/",
+                        "pos":  "idiom",
+                        "level":  "B2",
+                        "cat":  "idioms",
+                        "def":  "Used to accept someone\u0027s point or explanation as reasonable.",
+                        "quote":  "Louie (08:24): \"Oh, fair enough, fair enough. Because, yeah. Hardly anyone in England says ski area, because we have no ski areas. So, um, people, uh, I, I ...\"",
+                        "es":  "fair enough",
+                        "turnId":  "turn-28",
+                        "time":  "08:24"
+                    }
 };
-const $=s=>document.querySelector(s), el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
-const KEY='practised-'+LESSON.id;let done;try{done=JSON.parse(localStorage.getItem(KEY))||[]}catch(_){done=[]}
-document.title=LESSON.student+"'s Peaceful English Sanctuary | "+LESSON.lesson;$('.mark').textContent=LESSON.student[0];$('.brand b').textContent=LESSON.student+"'s Peaceful English Sanctuary";$('h1').append('Your sentences from ',el('em','',LESSON.lesson));$('.pill').textContent=LESSON.date;
-function count(){const n=LESSON.sentences.length;$('.sub').textContent=done.length+' of '+n+' practised';$('.bar i').style.width=100*done.length/n+'%'}
-LESSON.focus.forEach(f=>{const li=el('li');li.append(el('span','',f.fix),el('small','',f.example));$('.focus ol').append(li)});
-if(!LESSON.repeats.length){$('.repeats').remove();$('.top').classList.add('two')}
-LESSON.repeats.forEach(r=>{const d=el('details'),s=el('summary','',r.title);s.append(el('small','',r.count));const u=el('ul');r.seen.forEach(([n,q])=>u.append(el('li','',n+': '+q)));d.append(s,u);$('.repeats').append(d)});
-LESSON.words.forEach(([w,t])=>{const li=el('li');li.append(el('span','',w),el('small','',t));$('.words ul').append(li)});
-const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span>';
-function copyBtn(label,text){const b=el('button','copy');b.innerHTML=ICON;b.setAttribute('aria-label',label);b.onclick=async()=>{let ok=true;
- try{await navigator.clipboard.writeText(text)}catch(_){const a=el('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
- b.querySelector('span').textContent=ok?'Copied':'Not copied';b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1400)};return b}
-LESSON.sentences.forEach((s,i)=>{const li=el('li'),said=el('div','said'),plain=s.better.replace(/\*/g,'');
- const lab=el('label','tickbox'),box=el('input');box.type='checkbox';box.checked=done.includes(i);box.setAttribute('aria-label','I have practised: '+plain);lab.append(box);
- li.classList.toggle('done-row',box.checked);
- box.onchange=()=>{done=done.filter(x=>x!==i);if(box.checked)done.push(i);li.classList.toggle('done-row',box.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(_){}count()};
- const line=el('button','line');line.setAttribute('aria-expanded','false');line.setAttribute('aria-controls','a'+i);line.append(el('time','',s.time),el('span','txt',s.said));
- line.onclick=()=>{if(!String(getSelection()))line.setAttribute('aria-expanded',li.classList.toggle('open'))};
- said.append(lab,line,copyBtn('Copy your sentence',s.said));
- const better=el('div','better'),fix=el('div','fix'),p=el('p','txt');better.id='a'+i;
- s.better.split('*').forEach((x,j)=>x&&p.append(j%2?el('b','',x):x));fix.append(p,el('p','why',s.why));better.append(fix,copyBtn('Copy the natural sentence',plain));
- li.append(said,better);$('#list').append(li)});
-count();
-if(!LESSON.transcript.length)$('.whole').remove();
-LESSON.transcript.forEach(([t,who,x])=>{const p=el('p','turn');p.append(el('time','',t));if(who)p.append(el('b','',who+': '));p.append(x);$('.turns').append(p)});
-if(!LESSON.links.length)$('.links').remove();
-LESSON.links.forEach(([name,href])=>{const li=el('li'),a=el('a','',name);a.href=href;li.append(a);$('.links ul').append(li)});
-// Colour moods and falling leaves, the same as on the other lesson pages
-const MOODS=[['kensington','Bath Stone'],['winchester','Winchester Mist'],['twilight','Warm Study']];
-function mood(m){document.body.dataset.theme=m;document.querySelectorAll('.moods button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('mood',m)}catch(_){}}
-MOODS.forEach(([m,name])=>{const b=el('button','',name);b.dataset.m=m;b.onclick=()=>mood(m);$('.moods').append(b)});
-let saved;try{saved=localStorage.getItem('mood')}catch(_){}
-mood(MOODS.some(x=>x[0]===saved)?saved:'kensington');
-const cv=$('#leaves'),cx=cv.getContext('2d'),COL=['rgba(190,111,56,.42)','rgba(211,140,87,.40)','rgba(165,191,177,.42)','rgba(203,179,142,.45)'];
-let leaves=[],on=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,raf=0;
-const size=()=>{cv.width=innerWidth;cv.height=innerHeight};addEventListener('resize',size);size();
-function fall(){cx.clearRect(0,0,cv.width,cv.height);if(!on)return;t+=.01;leaves.forEach(l=>{l.y+=l.vy;l.x+=l.vx+Math.sin(t+l.o)*.45;l.a+=l.s;
- if(l.y>cv.height+20){l.y=-20;l.x=Math.random()*cv.width}if(l.x>cv.width+20)l.x=-20;
- cx.save();cx.translate(l.x,l.y);cx.rotate(l.a);cx.fillStyle=l.c;cx.beginPath();cx.ellipse(0,0,l.r,l.r*.52,0,0,7);cx.fill();cx.restore()});raf=requestAnimationFrame(fall)}
-function setLeaves(){$('.leaf').textContent=on?'Leaves: Gentle':'Leaves: Still';cancelAnimationFrame(raf);
- leaves=Array.from({length:innerWidth<760?8:15},(_,i)=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:6+Math.random()*8,vy:.35+Math.random()*.55,vx:.25+Math.random()*.45,a:Math.random()*6,s:(Math.random()-.5)*.014,o:Math.random()*100,c:COL[i%4]}));fall()}
-$('.leaf').onclick=()=>{on=!on;setLeaves()};setLeaves();
-</script></body></html>
+    const TRANSCRIPT_TURNS = [
+    {
+        "id":  "turn-1",
+        "chapterId":  "chap-1",
+        "chapterTitle":  "Chapter I • Opening \u0026 Warm-Up (00:00)",
+        "speaker":  "Speaker 1",
+        "time":  "00:00",
+        "html":  "Hey, good day."
+    },
+    {
+        "id":  "turn-2",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "00:01",
+        "html":  "How are you doing today?"
+    },
+    {
+        "id":  "turn-3",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "00:03",
+        "html":  "Great. Great. Yeah. I\u0027ve been already busy today and how are you?"
+    },
+    {
+        "id":  "turn-4",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "00:10",
+        "html":  "Yeah, not too bad. Normal day, normal day, not too busy, not too quiet. Yeah, yeah, it\u0027s been okay. And how was your New Year\u0027s Eve?"
+    },
+    {
+        "id":  "turn-5",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "00:23",
+        "html":  "Yeah, I just wanted to say Happy New."
+    },
+    {
+        "id":  "turn-6",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "00:25",
+        "html":  "Year. Yeah, Happy New Year."
+    },
+    {
+        "id":  "turn-7",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "00:29",
+        "html":  "But yeah, New Year\u0027s Eve was, I think, great. I really had fun with my friends. I was like partying, because you must know that in Berlin, we have a small problem with like fireworks."
+    },
+    {
+        "id":  "turn-8",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "00:53",
+        "html":  "No."
+    },
+    {
+        "id":  "turn-9",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "00:53",
+        "html":  "Yeah. Because there are like lighting like actual bombs here. So we call them ball bombs. Yeah, they are supposed to be shot into the sky, some like 50, 100 meters. And then explode, but many here explode them on ground and many get hurt. So I celebrated New Year\u0027s Eve outside, on the border of Berlin. Yeah. There it was much more relaxed and my parents also got to \u003cspan class=\"vocab-mark\" data-vkey=\"experience\" onclick=\"inspectVocab(\u0027experience\u0027)\"\u003eexperience\u003c/span\u003e not a stressful New Year\u0027s Eve because sometimes you \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e have to be somehow like everybody who walks down the street you have to look yeah does he have a lighter in a pocket yeah i\u0027m getting into details i."
+    },
+    {
+        "id":  "turn-10",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "02:02",
+        "html":  "Think i think i remember when i was in munchen um sometimes people would be like setting fireworks off across the ground they would be um they wouldn\u0027t be shooting them in the sky they would just be shooting them uh vertically uh which was the first time i\u0027d ever seen it uh yes yes but they do it in spain as well."
+    },
+    {
+        "id":  "turn-11",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "02:30",
+        "html":  "Yeah but only in the past like six or seven years this is this has become a thing it wasn\u0027t it like in my parents childhood nobody thought of that but somehow there like seeing these videos yeah i\u0027m also already getting into details and how was your new year\u0027s eve how did you celebrate."
+    },
+    {
+        "id":  "turn-12",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "02:59",
+        "html":  "Very lightly. We went out for midnight, me and friends of the family, and that was about it, really. And then we came home straight away. Very normal, just went outside for the countdown. It was okay. It was fine. We have a, they have a, the people that we went with, they\u0027re back because next week we have a deaf anniversary. It\u0027s not as bad as it sounds at all. In Vietnam, they celebrate the anniversary of someone important in the family forever. So, my, my girlfriend\u0027s in-laws there, mother died just before I met them. And so they celebrate her death every year. And they have a huge party, maybe like 400 people. And yeah, it\u0027s more like, it\u0027s more like a party. It\u0027s not a, it\u0027s not a sad thing. It\u0027s like, uh, they have like catering and everyone is getting drunk and everyone is celebrating. It\u0027s like to remember the person and cause she was quite young. Uh, I think that\u0027s why they, they continue to do it. But some, some of my friends will have death, death anniversaries for people from the Vietnam war still. So we\u0027ll go to a party and people don\u0027t even know who we\u0027re celebrating. You know, because it\u0027s been so long, but they just have someone in the family remembers. Yeah, it\u0027s pretty normal, but that\u0027s about it. But we have that coming up next. Yeah, nothing else really. Yeah, just looking at Cuba, really. I\u0027m very interested in what\u0027s going on in Cuba. Because it\u0027s quite near to where I live. So, hopefully, something happens. Hopefully. Because Cuba\u0027s a mess. An absolute mess."
+    },
+    {
+        "id":  "turn-13",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "05:07",
+        "html":  "Yeah, it\u0027s pretty difficult actually didn\u0027t read like most of the news because I just wanted to have a great New Year\u0027s Eve and just be in my tunnel vision not looking at the bad stuff and just celebrating that I\u0027ve completed this year successfully."
+    },
+    {
+        "id":  "turn-14",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "05:30",
+        "html":  "Well done, well done. Yeah. And when do you, when do you, how long have you got off school now? Have you got another week off school or when do you go back?"
+    },
+    {
+        "id":  "turn-15",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "05:41",
+        "html":  "I told you all, Chancellor, it\u0027s very strict, so we, like, 2 years ago, today we had already had like school. Like on the second of January and the third, it was a Thursday and Friday. You could have just 2 days and you would have had another weekend. But yeah, and this year I will, we will have to start working on the 4th of January. Oh, wow."
+    },
+    {
+        "id":  "turn-16",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "06:16",
+        "html":  "Wow, that\u0027s very quick."
+    },
+    {
+        "id":  "turn-17",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "06:18",
+        "html":  "Jeez. Yeah, now I have to prepare everything and also I\u0027m, I actually got lucky because I\u0027m part of the ski trip. This means that yeah, I will have like lessons on like on Monday and on Tuesday, but after that I will go on a ski trip. With my school, like about eight days, and this will be great."
+    },
+    {
+        "id":  "turn-18",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "06:55",
+        "html":  "Where are you going skiing? Whereabouts?"
+    },
+    {
+        "id":  "turn-19",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "06:57",
+        "html":  "Down to Austria, there\u0027s like what you call them, if you, a ski area. A mountain range."
+    },
+    {
+        "id":  "turn-20",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "07:11",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-21",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "07:14",
+        "html":  "What would we call it in English? Specific term for like multiple like."
+    },
+    {
+        "id":  "turn-22",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "07:20",
+        "html":  "Yeah, we call it I don\u0027t know, ski resort. Let me check because we\u0027d You\u0027re not really going to a ski resort, but."
+    },
+    {
+        "id":  "turn-23",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "07:33",
+        "html":  "Ski resort, you\u0027re right."
+    },
+    {
+        "id":  "turn-24",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "07:36",
+        "html":  "Ski resort? Yeah. It seems a bit, yeah, individual. What do we call? Area holding multiple."
+    },
+    {
+        "id":  "turn-25",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "07:53",
+        "html":  "Ski slopes."
+    },
+    {
+        "id":  "turn-26",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "07:54",
+        "html":  "Ski slopes, yeah. Ski area. Ski region. I would say ski resort is the most common terminology. Yeah, ski resorts is the most common terminology, but would you call it in German?"
+    },
+    {
+        "id":  "turn-27",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "08:17",
+        "html":  "Sie gebietet, so this is like, ja, she area. Oh, okay. It\u0027s just the area."
+    },
+    {
+        "id":  "turn-28",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "08:24",
+        "html":  "Oh, \u003cspan class=\"vocab-mark\" data-vkey=\"fair-enough\" onclick=\"inspectVocab(\u0027fair-enough\u0027)\"\u003efair enough\u003c/span\u003e, \u003cspan class=\"vocab-mark\" data-vkey=\"fair-enough\" onclick=\"inspectVocab(\u0027fair-enough\u0027)\"\u003efair enough\u003c/span\u003e. Because, yeah. Hardly anyone in England says ski area, because we have no ski areas. So, um, people, uh, I, I think maybe only 10% of England has ever been skiing, maybe less."
+    },
+    {
+        "id":  "turn-29",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "08:46",
+        "html":  "Yeah, but you also don\u0027t get them like the mountains for skiing, like back then when climate change wasn\u0027t in this bad \u003cspan class=\"vocab-mark\" data-vkey=\"situation\" onclick=\"inspectVocab(\u0027situation\u0027)\"\u003esituation\u003c/span\u003e, I\u0027d say, and we also got to like down from Berlin, like about 100 kilometers on the on the highway like a three-hour trip we could go skiing near Czechia so it would really and this is like really It\u0027s like really in the middle of Germany, not down the Alps. So, yeah, I\u0027d say yeah. Back then it was like, so actually Germans have like multiple opportunities also to go more skiing. Or do you have big mountain ranges I actually don\u0027t know the geography of No."
+    },
+    {
+        "id":  "turn-30",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "09:57",
+        "html":  "We have in Scotland they have a some mountain ranges and we have an area of elevated land called the Pennines near Manchester Some people say that\u0027s where it rains a lot in Manchester because it breaks the cloud formation. I don\u0027t know if that\u0027s true or not. But no, we really do not have mountain ranges, maybe a little bit in Scotland, but it\u0027s not that common at all. Really, really not that common."
+    },
+    {
+        "id":  "turn-31",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "10:27",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-32",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "10:29",
+        "html":  "Okay, fair enough. And how many people are going?"
+    },
+    {
+        "id":  "turn-33",
+        "chapterId":  "chap-2",
+        "chapterTitle":  "Chapter II • Core Discussion (10:33)",
+        "speaker":  "Speaker 1",
+        "time":  "10:33",
+        "html":  "What sorry, I didn\u0027t get that because my mother was looking for something."
+    },
+    {
+        "id":  "turn-34",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "10:38",
+        "html":  "And how many people are going?"
+    },
+    {
+        "id":  "turn-35",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "10:42",
+        "html":  "On your trip. Yeah, as I said, I really got lucky because we have like about 110 students who wanted to attend this trip. This trip, this trip, yeah, this trip, this ski trip. But I got selected of only 16 people who actually get to it because it\u0027s like a huge ski trip after all. But we get 16 students from every school and there are four schools participating."
+    },
+    {
+        "id":  "turn-36",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "11:18",
+        "html":  "Oh."
+    },
+    {
+        "id":  "turn-37",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "11:18",
+        "html":  "Wow. Like, a system back from the, from East Germany, they just, they, they, back in East Germany, there was like the central communist party and they organized it. And after the Berlin Wall fell, they just adapted it."
+    },
+    {
+        "id":  "turn-38",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "11:37",
+        "html":  "It seems so unfair that only 16 people can go from your school. Wow. How do they select?"
+    },
+    {
+        "id":  "turn-39",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "11:49",
+        "html":  "So they selected by like actually you had to, do you know the Cooper test? No. It\u0027s like a 12-minute run and in these 12 minutes you have to have like in best \u003cspan class=\"vocab-mark\" data-vkey=\"perspective\" onclick=\"inspectVocab(\u0027perspective\u0027)\"\u003eperspective\u003c/span\u003e Zou je het goed zeggen?"
+    },
+    {
+        "id":  "turn-40",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "12:16",
+        "html":  "Sorry."
+    },
+    {
+        "id":  "turn-41",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "12:19",
+        "html":  "So later on, later on I\u0027m meeting my grandparents and this is why I actually had to reschedule because I\u0027m going to help my grandparents and now I have some stuff that I have to also to bring them like some dishes they brought over when we were celebrating Christmas. Because as I said, we had a really big Christmas party, like a huge one. And with 16 people, we asked like my grandparents, do you want to bring your own dishes? Because we didn\u0027t have enough. But to come back to the topic, yeah, also think that it\u0027s a bit unfair. But it\u0027s like you got selected by first of all So there are some, like I say, I think so, official criterias and unofficial criterias. Because the official criteria was only that you have to like run 12 minute run like about in these 12 minutes you have to run about 2,700. Like to 2.7 kilometers in 12 minutes this was the like and the goal of the actual called cooper test is to run three kilometers in 12 minutes but this is for some people too hard So you just got the ranking and to be at least part of the like, what you call it, when you\u0027re like of the lottery, of the lottery."
+    },
+    {
+        "id":  "turn-42",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "14:23",
+        "html":  "To be part of the cohort."
+    },
+    {
+        "id":  "turn-43",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "14:27",
+        "html":  "Couple, couple."
+    },
+    {
+        "id":  "turn-44",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "14:30",
+        "html":  "Cohort or cohort, cohort is like C-O-H-O-R-T, I believe, cohort. Yeah."
+    },
+    {
+        "id":  "turn-45",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "14:44",
+        "html":  "Actually, can you write it? Oh."
+    },
+    {
+        "id":  "turn-46",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "14:46",
+        "html":  "Yeah, \u003cspan class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab(\u0027absolutely\u0027)\"\u003eabsolutely\u003c/span\u003e. Yeah. Here we go. Let me resize this window. It\u0027s like to be a group, but you, um, You share something."
+    },
+    {
+        "id":  "turn-47",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "14:59",
+        "html":  "Cohort, I mean like if you are like there\u0027s a big box and your name is getting pulled out of it. Oh."
+    },
+    {
+        "id":  "turn-48",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "15:07",
+        "html":  "A lottery. Oh, yeah, that\u0027s we call that a lottery. Yeah, yeah. Oh, sorry, I put you in."
+    },
+    {
+        "id":  "turn-49",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "15:12",
+        "html":  "There. This was the requirement to be part of the lottery. You had to be like at least some a bit sportive or not only a bit because actually I trained for this Cooper test like half a year. To actually get the best grades."
+    },
+    {
+        "id":  "turn-50",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "15:31",
+        "html":  "Congratulations, congratulations. So when you\u0027re there, are there competitions or is it just a holiday? Or is there very physical things you have to do?"
+    },
+    {
+        "id":  "turn-51",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "15:44",
+        "html":  "So actually you get it\u0027s It\u0027s funny because you, so it\u0027s in school time, you have this enormous school time, you get this ski trip. And you actually get graded, here in Germany, for so we also got theory part or what you call it like we got like theory theory is."
+    },
+    {
+        "id":  "turn-52",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "16:23",
+        "html":  "Yeah theory yeah."
+    },
+    {
+        "id":  "turn-53",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "16:26",
+        "html":  "Like yeah a theory test and also then like practical exam both."
+    },
+    {
+        "id":  "turn-54",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "16:35",
+        "html":  "Oh wow."
+    },
+    {
+        "id":  "turn-55",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "16:37",
+        "html":  "Yeah in Germany don\u0027t forget that like you gotta fill out the forms like also we have you get graded like when I later on like do the my what you call it I always forget my high school diploma I\u0027d say it\u0027s listed that I participate in this in this ski trip and yeah what a great did I get."
+    },
+    {
+        "id":  "turn-56",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "17:10",
+        "html":  "Oh, this is pretty cool. I think it\u0027s awesome."
+    },
+    {
+        "id":  "turn-57",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "17:16",
+        "html":  "I think it\u0027s really great. And many people, as I said, about 100 people wanted to attend the ski trip. And I think this was the official criteria, but the second criteria was like how you get along with the teachers because there are also so none. None of the travel makers got like we have like 20 or 30 travel makers and by some kind of like what you call them it also always say odds but I think like Yeah, by the chance that of these 30%, only one of them gets pulled by the lottery into the ski trip. It\u0027s really high, I think. It must be really, really high."
+    },
+    {
+        "id":  "turn-58",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "18:15",
+        "html":  "That\u0027s interesting. I wonder why. Sometimes teachers like the, um, naughty students. For example, because they take up so much energy. That the teachers will be nice to them. I don\u0027t, maybe it\u0027s not the case as much in Germany, but in England, if you\u0027re naughty, the teachers will be very easy on you because they try to be your friend because it\u0027s easier to get along with you than to be hard on you because that person is a hard student. If that makes sense. So there\u0027s, um, it\u0027s like asymmetrical or two-tier teaching because you\u0027re hard on the normal students, but you become friends with the bad students."
+    },
+    {
+        "id":  "turn-59",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "19:05",
+        "html":  "Yeah, but do they also get good grades?"
+    },
+    {
+        "id":  "turn-60",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "19:09",
+        "html":  "The bad students? Yeah. Hmm. No, I would say generally no. They do not get good grades, but there are some that do get good grades."
+    },
+    {
+        "id":  "turn-61",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "19:24",
+        "html":  "Yeah, and so here in Germany, actually, we just nobody should be like left behind. It\u0027s like a big group and everybody should later on get the same chances. And because of like many social, like what do you call them? Like we got many social groups here in Germany. And also like some of them have like more money for education and so on and some are not yeah so the big goal of like German education is like to give everybody the same chances so also the bad students get like a lot of teaching or like there\u0027s huge effort also not letting them behind but many of them also fall behind and I think it in the end the teachers suffer because we also one time I remember in like four fourth fifth of sixth grade I think it was I think that it was like in sixth grade we got because our we had a such a high troublemaker percentage and we bullied actually the teacher not me particularly but I just watched it was like also like it was it felt like reality tv I\u0027d say so from my perspective I also somehow enjoyed this because you don\u0027t didn\u0027t got to have like a lot of homework and when you got into the lesson you knew this is something that\u0027s going to be interesting but we got a teacher to crying in front of the class and this is actually yeah we broke her and it wasn\u0027t as nice of us but we were still kids and nowadays we are all like trained and nice to everyone but yeah some some some hard experiences also for the teachers the teachers don\u0027t get a great job here in Germany. This is a huge problem. Like one third of everybody of every teacher that starts like to of every like still to become a teacher. So he starts with his like what you call it. When he starts like learning how to be a teacher. Teacher training."
+    },
+    {
+        "id":  "turn-62",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "22:12",
+        "html":  "Teacher training."
+    },
+    {
+        "id":  "turn-63",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "22:15",
+        "html":  "Do you have like, not diploma, but I\u0027m just gonna, this really sounds like A1 English. So, yeah. Like it\u0027s, education training, oh, schooling, wow."
+    },
+    {
+        "id":  "turn-64",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "22:35",
+        "html":  "We call it teacher training in England. Yeah, so after you\u0027ve done a degree, you go on to do teacher training. It\u0027s when you\u0027re in a school and you actually learn how to teach. So, you have like a placement at a school. We just call it teacher training, but that\u0027s after you\u0027ve done a degree. In teaching."
+    },
+    {
+        "id":  "turn-65",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "22:55",
+        "html":  "Yeah, so you gotta have a degree and nowadays because we have a such a huge, huge shortage, you don\u0027t even need a teacher degree. If you are like really good, if you are really, really good educated on a subject like have a professor or a doctor, this is sometimes really great. We have many doctors so you can be a doctor of mathematics. You know what I mean? Not some kind of like then then our school would be a hospital but but yeah you we got some doctors actually teaching us and we have still I think to like actually \u003cspan class=\"vocab-mark\" data-vkey=\"appreciate\" onclick=\"inspectVocab(\u0027appreciate\u0027)\"\u003eappreciate\u003c/span\u003e this we are way too young but sometimes also these doctors don\u0027t know how to explain things and they should have never become a teacher but the reason why they became a teacher we really have a huge a massive shortage like we some teachers were like really located from our school like we not relocated so when you your boss or like the government says yeah you don\u0027t have to work here there\u0027s the new building where you work we need you more because actually we met the 95% like what you call them like we had 95% of our lessons actually the teachers attended the lesson and we really had like real let me really a real teaching or institution I don\u0027t know what you call it because like."
+    },
+    {
+        "id":  "turn-66",
+        "chapterId":  "chap-3",
+        "chapterTitle":  "Chapter III • Deep Dive \u0026 Vocabulary (25:16)",
+        "speaker":  "Louie",
+        "time":  "25:16",
+        "html":  "Do you mean tuition."
+    },
+    {
+        "id":  "turn-67",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "25:20",
+        "html":  "No I mean that like we are meeting here every week."
+    },
+    {
+        "id":  "turn-68",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "25:28",
+        "html":  "Oh okay consistency consistent teaching."
+    },
+    {
+        "id":  "turn-69",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "25:33",
+        "html":  "I\u0027m so if here if I would have been here there or like if we today is like 9 a.m. And I got the 95% chance to be here."
+    },
+    {
+        "id":  "turn-70",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "25:52",
+        "html":  "Oh well you would say you\u0027re not quite yeah attendance but you\u0027re not punctual you\u0027re not punctual 100% attendance 100% you\u0027re a very punctual person but we would say 100% attendance."
+    },
+    {
+        "id":  "turn-71",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "26:11",
+        "html":  "Yeah, attendance, I think so, because like we have this political goal to have at least 95% of our lessons actually be met. Can you say met?"
+    },
+    {
+        "id":  "turn-72",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "26:29",
+        "html":  "Well, it depends what you mean. Who\u0027s meeting it? Who are you talking about, the students or the teacher?"
+    },
+    {
+        "id":  "turn-73",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "26:38",
+        "html":  "So you actually teacher have to has to attend the class because some. Them are sick and then you get like."
+    },
+    {
+        "id":  "turn-74",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "26:48",
+        "html":  "We call it covered so they\u0027re trying to have 95% yeah of the lessons covered."
+    },
+    {
+        "id":  "turn-75",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "26:54",
+        "html":  "Yeah now yeah covered and actually because we got over this percentage teachers got like not really located I\u0027m still a bit sleepy so."
+    },
+    {
+        "id":  "turn-76",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "27:09",
+        "html":  "It\u0027s okay I think you mean yeah relocated or transferred or reassigned."
+    },
+    {
+        "id":  "turn-77",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "27:19",
+        "html":  "Reassigned I was searching actually reassigned it on Google but I actually wasn\u0027t sure if it was the right word yeah reassigned to other schools because we had a two high like a tendency rate it\u0027s crazy like we it\u0027s also counts in like substitutes substitutes so and this also if a substitute takes over the class or like yeah then also this counts in the 95% but it did actually cover yeah and I think that our goal from like political political perspective should be at first should at first be 100% but because some schools only have a intensity rate of like like 75% it\u0027s really bad."
+    },
+    {
+        "id":  "turn-78",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "28:26",
+        "html":  "Oh wow."
+    },
+    {
+        "id":  "turn-79",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "28:26",
+        "html":  "Every fourth lesson they they and fallen is the German word that oh case to apply be dropped escaped slip mid no."
+    },
+    {
+        "id":  "turn-80",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "28:50",
+        "html":  "Yeah, I."
+    },
+    {
+        "id":  "turn-81",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "28:51",
+        "html":  "Searched up work that actually doesn\u0027t mean the same in English. Like."
+    },
+    {
+        "id":  "turn-82",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "29:00",
+        "html":  "What do you mean? Like, the teachers will get in trouble. They have to go to a panel."
+    },
+    {
+        "id":  "turn-83",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "29:05",
+        "html":  "Cancel. Oh."
+    },
+    {
+        "id":  "turn-84",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "29:07",
+        "html":  "Cancel, cancel."
+    },
+    {
+        "id":  "turn-85",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "29:08",
+        "html":  "Oh, wow. Every fourth lesson was canceled. But yeah, so I actually got really lucky at my school that we have such a high attendance rate. Because only we have such a huge shortage that the, like, the... Oh, God. Over, uh, no. Not over hours."
+    },
+    {
+        "id":  "turn-86",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "29:41",
+        "html":  "Overtime."
+    },
+    {
+        "id":  "turn-87",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "29:42",
+        "html":  "Overtime hours, yeah."
+    },
+    {
+        "id":  "turn-88",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "29:46",
+        "html":  "You could just say overtime. So the teachers have lots of overtime."
+    },
+    {
+        "id":  "turn-89",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "29:52",
+        "html":  "Yeah, the teachers had a lot, a lot of overtime. And to fill in the gaps, for the students and this is the only reason we actually like my god i\u0027m slow today i actually wow yeah i gotta do in the last few days i only spoke with like my my german friends and actually didn\u0027t get to practice at all back in school i have like english lessons in school then i look i reread our script from our from our lessons and this is really great but now wow."
+    },
+    {
+        "id":  "turn-90",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "30:44",
+        "html":  "Well let me ask you a question because i mean um reading the news lately reading up on some german news what\u0027s going on in berlin with the housing i heard that the government is about well maybe going to not take over the the housing stock but they\u0027re going to take extra housing under control and reduce the price."
+    },
+    {
+        "id":  "turn-91",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "31:13",
+        "html":  "So actually they are doing what they wanted to do so they said every big company here in Berlin that owns over 3,000 apartments we are just gonna force them to sell all their apartments to us and actually it\u0027s so fun because we got the biggest company it\u0027s like Vonovia and you don\u0027t have to know the company but they bought up like 20 years ago they bought all these apartments why did these they all bought all these apartments you would think Berlin after the war fell was like the East German part was in really bad condition so we had to rebuild many things all the infrastructure and to fill in the holes with not with government debt that we sold out most of our apartments like you after the second world war Germany the state like country was its own biggest building company we owned about 40% of all apartments 40% the whole country and we made made it affordable for our citizens but in the 2000s so actually this is what I learned in like in my politics class I\u0027m really proud of this that we like exposed the politicians because I really have a great like he also my teacher also explained how to and now I actually don\u0027t know the English term it\u0027s tax evasion he told us how to do tax evasion so we had some lessons about it why the big billionaires don\u0027t have to play pay taxes and how we found our own our own foundation in Luxembourg. So, like, yeah. But so we, in the 2000s, also Berlin really sold all of its, not all of it, but most of their government\u0027s owned apartments."
+    },
+    {
+        "id":  "turn-92",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "34:03",
+        "html":  "By We say, we say housing stock."
+    },
+    {
+        "id":  "turn-93",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "34:07",
+        "html":  "The government sold it. Yeah, yeah. Yeah, yeah. With 0% interest."
+    },
+    {
+        "id":  "turn-94",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "34:16",
+        "html":  "Oh, wow."
+    },
+    {
+        "id":  "turn-95",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "34:18",
+        "html":  "Yeah. They said, yeah, we want the private investors come to Berlin. We want private investors. Zero, zero interest. Buy our apartments and they filled in the what they filled in not i don\u0027t want to use gap as often they in the homes like in the like oh."
+    },
+    {
+        "id":  "turn-96",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "34:49",
+        "html":  "Well, they bought up all the stock. The budget. But did they build any more apartments? That\u0027s the problem."
+    },
+    {
+        "id":  "turn-97",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "35:00",
+        "html":  "No, they sold. In the time, they sold them to fill in the whole in the government budget. And now, nowadays, and it\u0027s so... Dumb because the parties who back then sold the apartments and then not didn\u0027t get to rule because the decision was so bad now they\u0027re in the opposition and saying we have to rebuy And because so few people are actually reading or like it\u0027s not because this knowledge is like as a normal worker, as a normal part of the workforce, you don\u0027t actually read all the like political scripts and what is this party going to do and what is this. Party you\u0027re gonna do but they you can\u0027t as a like 40 year old or six also six years you don\u0027t get to like some politics class or history classes like I do so and you wouldn\u0027t afford them for yourself you would have maybe you are raising kids or children and you have bigger problems so you don\u0027t look back and see yeah in the 2000s these were the parties that actually sold all the apartments and now they one buy them back for like three times as much it\u0027s really funny So."
+    },
+    {
+        "id":  "turn-98",
+        "chapterId":  "chap-4",
+        "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (36:46)",
+        "speaker":  "Louie",
+        "time":  "36:46",
+        "html":  "Oh, oh, is that what they\u0027re doing? They\u0027re having a market, what\u0027s the market? How much are they paying more to buy them off the private landlords?"
+    },
+    {
+        "id":  "turn-99",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "36:56",
+        "html":  "So the private landlords or like these aren\u0027t private landlords. It\u0027s like big companies though. Yes, yes. Over 300, but these private landlords so you evaluate also an apartment by their rent. So the government sold them for 400 euros a month. So like in 20 years it would have made don\u0027t want to yeah you don\u0027t want to calculate that but in like in one in like 12 months you would have made like about 3600 with like 400 a. But right no 84 it\u0027s like 48."
+    },
+    {
+        "id":  "turn-100",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "37:49",
+        "html":  "Yeah yes."
+    },
+    {
+        "id":  "turn-101",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "37:50",
+        "html":  "Exactly yeah yeah but then the big private landlords the private investors raise the rent like to 1200 1400 in the past 20 years it three times as much because yeah governments also don\u0027t once like to grab the money out of the citizens they should spend the money and then they will tax it so the the people would feel better or like but the private landlords raise the rent And now their apartments do more per year. Like if only if you have raised it to a thousand, you would have made 12,000 a year instead of 4.8,000. This means the apartment is much more valuable because it. Has a higher rent."
+    },
+    {
+        "id":  "turn-102",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "38:51",
+        "html":  "But um so the government\u0027s going to buy back all these apartments and then they\u0027re going to run a new company that looks after all these buildings."
+    },
+    {
+        "id":  "turn-103",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "39:04",
+        "html":  "They are gonna run it themselves like the government And the infrastructure and all this like all the people you will need they are not there and if you do you know about the berlin airport."
+    },
+    {
+        "id":  "turn-104",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "39:24",
+        "html":  "Yes of course the."
+    },
+    {
+        "id":  "turn-105",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "39:30",
+        "html":  "The biggest failure of German engineering, I\u0027d say, because we actually built it got delayed so you already got to buy a ticket. When it wasn\u0027t even ready. Like, uh, uh, it was like, uh, It was like announced for 2016, I think so. And nine years later, it actually opened. It\u0027s ridiculous. But in 2015, you already got like early bird tickets for the airport. And the runway wasn\u0027t even built. Yeah, there is an airport and you could have think, yeah, we will do that. But the minister of like logistics or yeah, not logistics. Of transport two weeks before the opening he stood in front of the building which didn\u0027t even had like windows it was just a big huge concrete block and he said in two weeks we\u0027re gonna he shook hands with everyone and everyone believed it it\u0027s crazy back in the day it was crazy they must have everybody it must have like smoked something i don\u0027t know but but yeah you know but the government really fumbled and i think the government will fumble again because Yeah, it\u0027s actually because the big companies bought up these apartments. They got zero interest, zero. This is against the inflation. You save up money if you borrow money. So they have such a huge debt that they evaluation is half the actually the the evaluation of Vonovia, the biggest company. Is half as much as they own. Like the half of the government wants to buy their their government wants to buy their apartments. But if you would have would just buy the whole company, you would be paying the half of it. Half."
+    },
+    {
+        "id":  "turn-106",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "42:14",
+        "html":  "It\u0027s crazy."
+    },
+    {
+        "id":  "turn-107",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "42:16",
+        "html":  "But the German government don\u0027t want to do this because, yeah, then you would have also buy all the like positions like the CEO position. It would stay. Even though you are the biggest owner, so on, you are the owner of the company. And you could change the CEO. You would just buy the structure. Oh, no, we would actually have like an organization. That would But the big like political reasons is like these social democrats politicians they are against these big companies and this is the only reason it\u0027s like an ideology problem they don\u0027t want a company to own this even though the company would be owned by the state it\u0027s they just are against the companies and it\u0027s became such a dump debate."
+    },
+    {
+        "id":  "turn-108",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "43:23",
+        "html":  "And."
+    },
+    {
+        "id":  "turn-109",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "43:25",
+        "html":  "Everybody\u0027s brainwashing another one actually i i\u0027m not 100 sure that i got the right arguments because it\u0027s so much fake news out there about this topic."
+    },
+    {
+        "id":  "turn-110",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "43:39",
+        "html":  "Where is Berlin at with it? Is it being voted on or is it going to have a referendum?"
+    },
+    {
+        "id":  "turn-111",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "43:48",
+        "html":  "It has never been done this, so actually we also had to check like also in politics class like there\u0027s three scenarios actually because our central government could step in and say where we won\u0027t allow this. Yeah, we don\u0027t want this. Because also German Berlin is not allowed to take any more debt. They aren\u0027t allowed. It\u0027s just."
+    },
+    {
+        "id":  "turn-112",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "44:20",
+        "html":  "Then we have to do what so."
+    },
+    {
+        "id":  "turn-113",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "44:25",
+        "html":  "Borrow money. They are under maximum debt. Debt, right?"
+    },
+    {
+        "id":  "turn-114",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "44:30",
+        "html":  "Yeah, yeah, at maximum borrowing, maximum debt."
+    },
+    {
+        "id":  "turn-115",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "44:34",
+        "html":  "Yes. At maximum because also like because of formal reasons like we had this huge inflation after World War I. There is like called this what do you call it? It\u0027s like yeah, a borrowing law that Germany only is allowed to have like a third of its GDP borrowed. It\u0027s really in the, in our constitution. It\u0027s in our constitution, but this also got like in these, like when we got inflation, also like our chancellor, he was the biggest person of opposition and said, we can\u0027t, we can\u0027t take any more debt, but 2 weeks after he got an office, he, he took on 500 billion. It\u0027s like you\u0027re always get disappointed. So you don\u0027t want to be in a relation with a politician because he will always cheat on you. Yeah, you can\u0027t actually. You can\u0027t trust anyone here. It\u0027s so the all parties are all, I\u0027d say, corrupt, as I said. Also, the chances of a part of the old party, and I actually, they aren\u0027t corrupt. They don\u0027t get like money from big people, but they\u0027re lying. Morally corrupt. And they are only what? Morally."
+    },
+    {
+        "id":  "turn-116",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "46:16",
+        "html":  "Yeah, morally corrupt. So it\u0027s when they don\u0027t hold up their their own values, their own standards. It happens quite a."
+    },
+    {
+        "id":  "turn-117",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "46:26",
+        "html":  "Lot. Similar to Trump, they when the elections come, they also, yeah, we want to be do the best for the people and in the second they get elected to the into office. There, yeah, now I\u0027m following my following my own goals, yeah. We need another White House here or something like this, like they\u0027re ready to take on everything and this is why the last chancellor actually had to. Be re-elected. He isn\u0027t in a... He\u0027s not in a normal election period. Our current chancellor, he got re-elected not re-elected. The former chancellor got opposed."
+    },
+    {
+        "id":  "turn-118",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "47:16",
+        "html":  "Yeah, opposed. Yeah, that\u0027s correct. Opposed is when you, when they were, they had to step down."
+    },
+    {
+        "id":  "turn-119",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "47:25",
+        "html":  "Yeah. They had, and this is also like, you have in one part, like state government or in a state parliament, we only have two minutes, yeah, but I\u0027m going to keep talking because later on I also got an appointment with my grandparents. This, like in state parliament, they had his party had about had had over 50% like what you call it participation or not no 50% part of the own parliament. 50% of the seats, here in Germany, we call it seats."
+    },
+    {
+        "id":  "turn-120",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "48:12",
+        "html":  "Yeah, yeah. They hold 50% of the parliament."
+    },
+    {
+        "id":  "turn-121",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "48:15",
+        "html":  "When they wanted to pass a law, they didn\u0027t get 50%. So their own party voted against them. And this is why we have having such a huge trust issue, such huge trust issues. Yeah."
+    },
+    {
+        "id":  "turn-122",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "48:31",
+        "html":  "Do you know what we call the person that makes sure it\u0027s their job to make sure everyone votes the right way? No. We call it the whip. So in a party, they\u0027ll have the, someone will be the whip, and he\u0027s like the bully. So he knows everyone\u0027s secrets, and, oh, if you don\u0027t vote the right way, I\u0027m going to tell everyone about what you did at the Christmas party. And yeah, it\u0027s very common in all democratic countries and non-democratic countries. To have a whip, someone to keep everyone in line. And when you have a party with a bad whip who doesn\u0027t whip people into line, they start to vote against you, your own party."
+    },
+    {
+        "id":  "turn-123",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:21",
+        "html":  "Yeah, it\u0027s, yeah, so the political situation is pretty \u003cspan class=\"vocab-mark\" data-vkey=\"complicated\" onclick=\"inspectVocab(\u0027complicated\u0027)\"\u003ecomplicated\u003c/span\u003e here. And also with like the state government of Berlin, they are yeah, the time is up, but I think I already told you like on the part, on the celebration. Where the winning party celebrated that they\u0027ve won. There was like the biggest criminal, the chef of the biggest criminal group in Berlin was there and shook hands with the politicians. You don\u0027t, you can\u0027t make this up. You actually don\u0027t know. He was like he was head of the big Berlin mafia."
+    },
+    {
+        "id":  "turn-124",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "50:05",
+        "html":  "Oh."
+    },
+    {
+        "id":  "turn-125",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "50:05",
+        "html":  "What you call it. Yeah, but it was a great lesson with you, Ruz."
+    },
+    {
+        "id":  "turn-126",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "50:14",
+        "html":  "Exactly."
+    },
+    {
+        "id":  "turn-127",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "50:16",
+        "html":  "I really got to hurry up."
+    },
+    {
+        "id":  "turn-128",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "50:18",
+        "html":  "Have a good time with your grandparents. Lovely to see you again. And I\u0027ll see you next week. Take care."
+    },
+    {
+        "id":  "turn-129",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "50:24",
+        "html":  "Bye-bye."
+    },
+    {
+        "id":  "turn-130",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "50:25",
+        "html":  "Bye-bye."
+    }
+];
+    const STUDENT_STRENGTHS = {
+    "time":  "🕒 00:00",
+    "phrase":  "Active Participation",
+    "desc":  "Engaged actively throughout the session.",
+    "quote":  "Clemens participated in today\u0027s lesson."
+};
+    const GENTLE_POLISHES = [
+    {
+        "topic":  "Natural Connectors",
+        "said":  "Linking ideas quickly in conversation",
+        "natural":  "Use \u0027actually\u0027, \u0027honestly\u0027, and \u0027fair enough\u0027 to buy thinking time.",
+        "why":  "Natural discourse markers keep speech smooth without rushing."
+    },
+    {
+        "topic":  "Phrasal Verbs in Speech",
+        "said":  "Formal single-word verbs",
+        "natural":  "Mix in \u0027figure out\u0027, \u0027sort out\u0027, and \u0027catch up\u0027.",
+        "why":  "Native speakers rely heavily on phrasal verbs in everyday conversation."
+    }
+];
+    const ASR_FIXES = {
+    "time":  "00:00",
+    "speaker":  "Note-taker",
+    "wrong":  "Preply",
+    "right":  "Preply",
+    "note":  "Automated speech-to-text transcript synced from Krisp AI."
+};
+    const CULTURAL_PLACES = {
+    "meta":  "01-02-2027",
+    "badge":  "Lesson Overview",
+    "title":  "Full Session Transcript \u0026 Vocabulary",
+    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 130 speaking turns and 8 highlighted B2–C2 vocabulary items.",
+    "quote":  "\"Practice reviewing 5 highlighted words from today\u0027s conversation before our next class.\"",
+    "tags":  [
+                 "transcript",
+                 "vocabulary",
+                 "fluency"
+             ]
+};
+    const QUIZ_QUESTIONS = [
+    {
+        "q":  "1. Which word or phrase from today\u0027s lesson means: \"A particular way of viewing or thinking about a situation.\"?",
+        "options":  [
+                        "perspective",
+                        "absolutely",
+                        "actually"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027perspective\u0027 (B2) — A particular way of viewing or thinking about a situation."
+    },
+    {
+        "q":  "2. Which word or phrase from today\u0027s lesson means: \"Completely and without any doubt.\"?",
+        "options":  [
+                        "absolutely",
+                        "actually",
+                        "complicated"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027absolutely\u0027 (B2) — Completely and without any doubt."
+    },
+    {
+        "q":  "3. Which word or phrase from today\u0027s lesson means: \"In fact or really—often used to clarify or gently correct.\"?",
+        "options":  [
+                        "actually",
+                        "complicated",
+                        "experience"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027actually\u0027 (B2) — In fact or really—often used to clarify or gently correct."
+    },
+    {
+        "q":  "4. Which word or phrase from today\u0027s lesson means: \"Involving many parts or details and difficult to understand.\"?",
+        "options":  [
+                        "complicated",
+                        "experience",
+                        "situation"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027complicated\u0027 (B2) — Involving many parts or details and difficult to understand."
+    }
+];
+    const FLASHCARD_KEYS = Object.keys(VOCAB_DB).slice(0, 12);
+
+    // CORE APPLICATION ENGINE
+    let currentCardIndex = 0;
+    let isCardFlipped = false;
+    let quizAnswered = new Set();
+    let speechRate = 1.0;
+
+    function initHeaderAndHero() {
+      document.getElementById('page-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary | ${LESSON_CONFIG.lessonNumber}`;
+      document.getElementById('brand-initial').textContent = LESSON_CONFIG.studentName.charAt(0).toUpperCase();
+      document.getElementById('brand-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary`;
+      document.getElementById('brand-badge').textContent = `${LESSON_CONFIG.lessonNumber} • ${LESSON_CONFIG.lessonSubtitle}`;
+      document.getElementById('hero-meta-pill').textContent = `${LESSON_CONFIG.lessonDate} • ${LESSON_CONFIG.lessonSubtitle}`;
+      document.getElementById('hero-heading').innerHTML = LESSON_CONFIG.heroHeadingHtml;
+      document.getElementById('hero-intro').textContent = LESSON_CONFIG.heroIntroText;
+      document.getElementById('opt-student-speaker').value = LESSON_CONFIG.studentName;
+      document.getElementById('opt-student-speaker').textContent = `${LESSON_CONFIG.studentName}'s Turns Only`;
+      document.getElementById('stat-vocab-count').textContent = `${Object.keys(VOCAB_DB).length} Items`;
+      document.getElementById('stat-fixes-count').textContent = `${ASR_FIXES.length} Fixes`;
+
+      const chapters = TRANSCRIPT_TURNS.filter(t => t.chapterId && t.chapterTitle);
+      document.getElementById('chapter-pills-bar').innerHTML = chapters.map(c => `
+        <button onclick="scrollToChapter('${c.chapterId}')" class="px-2.5 py-1 rounded-lg bg-parchment-100 hover:bg-autumn-100 text-stone-700 text-xs font-medium transition border border-parchment-200">
+          ${c.time} • ${c.chapterTitle.split('•')[1] || c.chapterTitle}
+        </button>
+      `).join('');
+    }
+
+    function renderTranscript() {
+      const container = document.getElementById('transcript-stream-container');
+      const searchVal = (document.getElementById('transcript-search')?.value || '').toLowerCase().trim();
+      const speakerFilter = document.getElementById('speaker-filter')?.value || 'all';
+
+      let html = '';
+      TRANSCRIPT_TURNS.forEach(turn => {
+        if (turn.chapterTitle && speakerFilter === 'all' && !searchVal) {
+          html += `
+            <div id="${turn.chapterId}" class="pt-3 pb-1">
+              <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sage-100/90 via-parchment-100 to-autumn-50 border border-sage-200 flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-sage-800 shadow-sm">
+                <span>${turn.chapterTitle}</span>
+              </div>
+            </div>
+          `;
+        }
+        if (speakerFilter !== 'all' && turn.speaker !== speakerFilter) return;
+        const plainText = turn.html.replace(/<[^>]+>/g, '').toLowerCase();
+        if (searchVal && !plainText.includes(searchVal) && !turn.time.includes(searchVal)) return;
+
+        const isStudent = turn.speaker !== 'Louie';
+        const cardStyle = isStudent
+          ? 'bg-[#fffdf9] border-l-4 border-l-autumn-500 border border-[#e6decb]'
+          : 'bg-[#f8faf8] border-l-4 border-l-sage-600 border border-[#d8e4dc]';
+        const badgeStyle = isStudent
+          ? 'bg-autumn-100 text-autumn-800 border-autumn-200'
+          : 'bg-sage-100 text-sage-800 border-sage-200';
+
+        html += `
+          <article id="${turn.id}" class="rounded-2xl p-4 sm:p-5 ${cardStyle} shadow-sm transition-all duration-300 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeStyle}">
+                  ${isStudent ? '🎙️ ' + turn.speaker : '🍂 Louie'}
+                </span>
+                <span class="font-mono text-xs text-stone-500">🕒 ${turn.time}</span>
+              </div>
+              <button onclick="speakPlainTurn('${turn.id}')" class="text-stone-400 hover:text-sage-700 transition p-1 rounded-lg">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="text-sm sm:text-[15px] text-slatewarm-800 leading-relaxed">${turn.html}</div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      lucide.createIcons();
+      initVocabTooltips();
+    }
+
+    function initVocabTooltips() {
+      document.querySelectorAll('.vocab-mark').forEach(el => {
+        const key = el.getAttribute('data-vkey');
+        const item = VOCAB_DB[key];
+        if (!item) return;
+        if (el._tippy) el._tippy.destroy();
+        tippy(el, {
+          theme: 'autumn-sanctuary',
+          allowHTML: true,
+          interactive: true,
+          animation: 'shift-away',
+          maxWidth: 320,
+          content: `
+            <div class="p-2.5 space-y-2 text-left">
+              <div class="flex items-center justify-between gap-2 border-b border-parchment-200 pb-1.5">
+                <div>
+                  <span class="font-serif font-bold text-base text-slatewarm-900">${item.word}</span>
+                  <span class="block font-mono text-[10px] text-stone-500">${item.ipa} • ${item.pos}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-autumn-100 text-autumn-800 font-mono text-[10px] font-bold">${item.level}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sage-100 text-sage-800 font-mono text-[10px]">🕒 ${item.time}</span>
+                </div>
+              </div>
+              <p class="text-xs text-stone-700 leading-snug">${item.def}</p>
+              <div class="flex items-center justify-between pt-1 text-[11px] border-t border-parchment-200">
+                <span class="text-sage-800 font-semibold">${item.l1 || ''}</span>
+                <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-sage-700 text-white text-[10px] font-semibold">🔊 Listen</button>
+              </div>
+            </div>
+          `
+        });
+      });
+    }
+
+    function inspectVocab(key) {
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('insp-time').textContent = `🕒 ${item.time}`;
+      document.getElementById('insp-word').textContent = item.word;
+      document.getElementById('insp-ipa').textContent = item.ipa;
+      document.getElementById('insp-pos').textContent = item.pos;
+      document.getElementById('insp-level').textContent = item.level;
+      document.getElementById('insp-def').textContent = item.def;
+      document.getElementById('insp-quote').textContent = item.quote;
+      document.getElementById('insp-l1-label').textContent = LESSON_CONFIG.l1FlagAndLabel;
+      document.getElementById('insp-l1').textContent = item.l1 || '';
+      document.getElementById('insp-audio-btn').setAttribute('onclick', `speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')`);
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById('vocab-cards-grid');
+      const search = (document.getElementById('vocab-search')?.value || '').toLowerCase().trim();
+      const levelFilter = document.getElementById('vocab-level-filter')?.value || 'all';
+
+      const entries = Object.entries(VOCAB_DB).filter(([key, item]) => {
+        if (levelFilter !== 'all' && item.level !== levelFilter) return false;
+        if (search) {
+          const hay = `${item.word} ${item.def} ${item.l1 || ''} ${item.time}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      grid.innerHTML = entries.map(([key, item]) => `
+        <div class="sanctuary-subcard rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-autumn-400">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-autumn-100 text-autumn-800 font-mono text-[11px] font-bold">${item.level}</span>
+                <span class="px-2 py-0.5 rounded-md bg-parchment-100 text-stone-600 text-[11px]">${item.pos}</span>
+              </div>
+              <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="px-2.5 py-0.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 font-mono text-[11px] font-semibold">
+                🕒 ${item.time} ↗
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-slatewarm-900">${item.word}</h3>
+                <span class="text-xs font-mono text-stone-500">${item.ipa}</span>
+              </div>
+              <button onclick="speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-parchment-100 hover:bg-sage-100 text-sage-800">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${item.def}</p>
+            <p class="text-xs italic text-stone-500 bg-parchment-50 p-2.5 rounded-xl border border-parchment-200">${item.quote}</p>
+          </div>
+          <div class="pt-2 border-t border-parchment-200 flex items-center justify-between text-xs">
+            <span class="text-sage-800 font-medium">${item.l1 || ''}</span>
+            <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="text-autumn-700 hover:underline font-semibold text-[11px]">See in Transcript →</button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function jumpToTranscriptTurn(turnId, vocabKey) {
+      switchTab('transcript');
+      setTimeout(() => {
+        if (vocabKey) inspectVocab(vocabKey);
+        const el = document.getElementById(turnId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('turn-highlight-flash');
+          void el.offsetWidth;
+          el.classList.add('turn-highlight-flash');
+        }
+      }, 100);
+    }
+
+    function renderFixesAndPlaces() {
+      // 1. Natural Strengths
+      const strengthsContainer = document.getElementById('student-strengths-grid');
+      if (strengthsContainer && Array.isArray(STUDENT_STRENGTHS)) {
+        strengthsContainer.innerHTML = STUDENT_STRENGTHS.map(s => {
+          const time = s.time || '⭐ Observed Today';
+          const phrase = s.phrase || s.title || '';
+          const note = s.note || s.desc || s.quote || '';
+          return `
+            <div class="p-4 rounded-2xl bg-white/95 border border-sage-200/90 shadow-sm space-y-1.5 transition hover:border-sage-400">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] text-sage-700 font-semibold">${time}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-sage-100 text-sage-800 font-medium">Natural Reflex</span>
+              </div>
+              <div class="font-bold text-slatewarm-900 text-sm leading-snug">${phrase}</div>
+              <p class="text-stone-600 text-xs leading-relaxed">${note}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. Gentle Phrasing Polishes
+      const polishesContainer = document.getElementById('gentle-polishes-grid');
+      if (polishesContainer && Array.isArray(GENTLE_POLISHES)) {
+        polishesContainer.innerHTML = GENTLE_POLISHES.map(p => {
+          const topic = p.topic || 'Phrasing Polish';
+          const time = p.time || '';
+          const said = p.said || p.spoken || '';
+          const natural = p.natural || p.polished || '';
+          const why = p.why || p.note || '';
+          const safeAudio = (natural || '').replace(/'/g, "\\'");
+          return `
+            <div class="sanctuary-subcard rounded-2xl p-5 space-y-3 border-l-4 border-l-sage-500 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-sage-800 font-serif text-sm">${topic}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-parchment-100 font-mono text-[11px] text-stone-600 border border-parchment-200">🕒 ${time}</span>
+              </div>
+              <div class="p-3 rounded-xl bg-autumn-50/70 border border-autumn-200/80 text-xs text-stone-600 space-y-1">
+                <div class="font-semibold text-autumn-800 uppercase text-[10px] tracking-wider">In the moment:</div>
+                <div class="italic text-stone-700 font-medium">"${said}"</div>
+              </div>
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-xs text-slatewarm-900 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-semibold text-sage-800 uppercase text-[10px] tracking-wider">Natural Polish:</div>
+                  <strong class="text-slatewarm-900 text-sm font-serif">"${natural}"</strong>
+                </div>
+                ${natural ? `<button onclick="speakWord('${safeAudio}')" class="p-2 rounded-xl bg-white text-sage-700 hover:bg-sage-100 border border-sage-200 transition shadow-xs" title="Listen">🔊</button>` : ''}
+              </div>
+              <p class="text-xs text-stone-600 leading-relaxed pt-0.5">${why}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. ASR Speech-to-Text Corrections
+      const fixesContainer = document.getElementById('asr-fixes-grid');
+      if (fixesContainer && Array.isArray(ASR_FIXES)) {
+        fixesContainer.innerHTML = ASR_FIXES.map(f => `
+          <div class="sanctuary-subcard rounded-2xl p-4 sm:p-5 space-y-2.5 border-t-4 border-t-autumn-400 shadow-sm hover:border-autumn-500 transition">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="font-semibold text-autumn-700 px-2 py-0.5 rounded-md bg-autumn-50 border border-autumn-200">${f.speaker}</span>
+              <span class="text-stone-500">🕒 ${f.time}</span>
+            </div>
+            <div class="p-2 rounded-lg bg-parchment-50 border border-parchment-200 text-xs text-stone-500 line-through">
+              Note-taker wrote: "${f.wrong}"
+            </div>
+            <div class="text-sm font-serif font-bold text-sage-800 flex items-center gap-1.5">
+              <span>✨ Said: "${f.right}"</span>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">${f.note}</p>
+          </div>
+        `).join('');
+      }
+
+      // 4. Masterclass Topics & Strategy
+      const placesContainer = document.getElementById('cultural-places-grid');
+      if (placesContainer && Array.isArray(CULTURAL_PLACES)) {
+        placesContainer.innerHTML = CULTURAL_PLACES.map(c => `
+          <div class="sanctuary-subcard rounded-2xl p-6 sm:p-7 space-y-4 border-l-4 border-l-autumn-500 shadow-sm hover:border-autumn-600 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono text-autumn-700 font-semibold px-2.5 py-0.5 rounded-full bg-autumn-50 border border-autumn-200">${c.meta}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-medium border border-autumn-200">${c.badge}</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-[1.65rem] font-bold text-slatewarm-900 leading-snug">${c.title}</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${c.desc}</p>
+            <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-200 text-xs sm:text-sm italic text-stone-700 leading-relaxed border-l-2 border-l-autumn-400">
+              ${c.quote}
+            </div>
+            ${c.tags && c.tags.length ? `
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${c.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-sage-50 text-sage-700 text-[10px] font-mono border border-sage-200">#${t}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderFlashcard() {
+      const key = FLASHCARD_KEYS[currentCardIndex];
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('fc-counter').textContent = `Card ${currentCardIndex + 1} of ${FLASHCARD_KEYS.length}`;
+      document.getElementById('fc-badge').textContent = `${item.time} • ${item.pos} (${item.level})`;
+      document.getElementById('fc-front-title').textContent = item.word;
+      const subEl = document.getElementById('fc-sub');
+      const backEl = document.getElementById('fc-back-details');
+      if (!isCardFlipped) {
+        subEl.textContent = `${item.ipa} — Click card to reveal meaning & lesson context`;
+        backEl.classList.add('hidden');
+      } else {
+        subEl.textContent = item.def;
+        document.getElementById('fc-quote').textContent = item.quote;
+        document.getElementById('fc-l1').textContent = item.l1 || '';
+        backEl.classList.remove('hidden');
+      }
+    }
+    function flipFlashcard() { isCardFlipped = !isCardFlipped; renderFlashcard(); }
+    function nextFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex + 1) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function prevFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex - 1 + FLASHCARD_KEYS.length) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function speakCurrentFlashcard() { const item = VOCAB_DB[FLASHCARD_KEYS[currentCardIndex]]; if (item) speakWord(item.word); }
+
+    function renderQuiz() {
+      document.getElementById('quiz-container').innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2.5">
+          <p class="text-xs sm:text-sm font-medium text-slatewarm-900">${q.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <button id="qbtn-${qIdx}-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})" class="px-3 py-1.5 rounded-xl border border-[#dfd0b5] bg-parchment-50 hover:bg-autumn-100 text-xs font-medium text-stone-700 transition">${opt}</button>
+            `).join('')}
+          </div>
+          <p id="qexp-${qIdx}" class="hidden text-xs text-sage-800 bg-sage-50 p-2.5 rounded-xl border border-sage-200"></p>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const expEl = document.getElementById(`qexp-${qIdx}`);
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`qbtn-${qIdx}-${idx}`);
+        if (idx === q.correct) btn.className = 'px-3 py-1.5 rounded-xl border border-sage-500 bg-sage-600 text-white text-xs font-semibold';
+        else if (idx === oIdx) btn.className = 'px-3 py-1.5 rounded-xl border border-autumn-300 bg-autumn-100 text-autumn-900 text-xs';
+      });
+      expEl.textContent = `✨ ${q.explain || q.exp || ''}`;
+      expEl.classList.remove('hidden');
+      if (oIdx === q.correct && !quizAnswered.has(qIdx)) {
+        quizAnswered.add(qIdx);
+        document.getElementById('quiz-score-badge').textContent = `${quizAnswered.size} / ${QUIZ_QUESTIONS.length} Completed`;
+        if (quizAnswered.size === QUIZ_QUESTIONS.length && typeof confetti === 'function') {
+          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      ['transcript', 'vocab', 'fixes', 'places', 'practice'].forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100';
+        }
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function filterTranscript() { renderTranscript(); }
+    function scrollToChapter(chapId) {
+      document.getElementById('speaker-filter').value = 'all';
+      document.getElementById('transcript-search').value = '';
+      renderTranscript();
+      const el = document.getElementById(chapId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let highlightsOn = true;
+    function toggleVocabHighlights() {
+      highlightsOn = !highlightsOn;
+      document.body.classList.toggle('hide-vocab-highlights', !highlightsOn);
+      document.getElementById('btn-toggle-highlights').querySelector('span').textContent = `Vocab Highlights: ${highlightsOn ? 'On' : 'Off'}`;
+    }
+
+    let asrBadgesOn = true;
+    function toggleAsrBadges() {
+      asrBadgesOn = !asrBadgesOn;
+      document.body.classList.toggle('hide-asr-fixes', !asrBadgesOn);
+      document.getElementById('btn-toggle-asr').querySelector('span').textContent = `Note-Taker Fixes: ${asrBadgesOn ? 'Visible' : 'Hidden'}`;
+    }
+
+    function setThemeMood(mood) { document.body.setAttribute('data-theme', mood); }
+    function setVoiceRate(rate) { speechRate = rate; }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = speechRate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakPlainTurn(turnId) {
+      const turn = TRANSCRIPT_TURNS.find(t => t.id === turnId);
+      if (!turn) return;
+      const temp = document.createElement('div');
+      temp.innerHTML = turn.html;
+      temp.querySelectorAll('.asr-fix-pill').forEach(el => el.remove());
+      speakWord(temp.textContent || '');
+    }
+
+    // Web Audio API Soundscape Engine
+    let audioCtx = null, soundscapePlaying = false, masterGain = null, lfoTimer = null, currentFilter = null;
+    function buildNoiseBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function toggleSoundscape() {
+      const label = document.getElementById('soundscape-label');
+      if (!soundscapePlaying) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = buildNoiseBuffer(audioCtx);
+        noiseSource.loop = true;
+        currentFilter = audioCtx.createBiquadFilter();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('soundscape-volume').value || '0.22');
+        noiseSource.connect(currentFilter);
+        currentFilter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        noiseSource.start();
+        audioCtx._activeSource = noiseSource;
+        soundscapePlaying = true;
+        changeSoundscapePreset(document.getElementById('soundscape-preset').value);
+        label.textContent = 'London Breeze: Playing';
+      } else {
+        if (lfoTimer) clearInterval(lfoTimer);
+        if (audioCtx && audioCtx._activeSource) { try { audioCtx._activeSource.stop(); } catch (e) {} }
+        soundscapePlaying = false;
+        label.textContent = 'London Breeze Audio: Off';
+      }
+    }
+
+    function changeSoundscapePreset(preset) {
+      if (!currentFilter || !audioCtx) return;
+      if (lfoTimer) clearInterval(lfoTimer);
+      if (preset === 'breeze') {
+        currentFilter.type = 'bandpass';
+        currentFilter.frequency.value = 340;
+      } else if (preset === 'rain') {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 880;
+      } else {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 240;
+      }
+    }
+    function updateSoundscapeVolume(val) { if (masterGain && audioCtx) masterGain.gain.value = parseFloat(val); }
+
+    // Canvas Autumn Leaves Engine
+    const canvas = document.getElementById('autumn-breeze-canvas');
+    const ctx = canvas.getContext('2d');
+    let leaves = [], leafMode = 1, breezeTime = 0;
+    const LEAF_COLORS = ['rgba(190,111,56,0.42)', 'rgba(211,140,87,0.40)', 'rgba(165,191,177,0.42)', 'rgba(203,179,142,0.45)'];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function rebuildLeaves() {
+      const count = leafMode === 1 ? 15 : leafMode === 2 ? 30 : 0;
+      leaves = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        size: 6 + Math.random() * 8, speedY: 0.35 + Math.random() * 0.55, speedX: 0.25 + Math.random() * 0.45,
+        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.014, swayOffset: Math.random() * 100,
+        color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
+      }));
+    }
+    function cycleLeafBreeze() {
+      leafMode = (leafMode + 1) % 3;
+      document.getElementById('leaves-label').textContent = leafMode === 1 ? 'Leaves: Gentle' : leafMode === 2 ? 'Leaves: Breeze' : 'Leaves: Still';
+      rebuildLeaves();
+    }
+    function animateLeaves() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (leafMode !== 0) {
+        breezeTime += 0.01;
+        leaves.forEach(l => {
+          l.y += l.speedY; l.x += l.speedX + Math.sin(breezeTime + l.swayOffset) * 0.45; l.angle += l.spin;
+          if (l.y > canvas.height + 20) { l.y = -20; l.x = Math.random() * canvas.width; }
+          if (l.x > canvas.width + 20) l.x = -20;
+          ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.angle); ctx.fillStyle = l.color;
+          ctx.beginPath(); ctx.ellipse(0, 0, l.size, l.size * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        });
+      }
+      requestAnimationFrame(animateLeaves);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeaderAndHero();
+      renderTranscript();
+      renderVocabGrid();
+      renderFixesAndPlaces();
+      renderFlashcard();
+      renderQuiz();
+      if (LESSON_CONFIG.defaultSpotlightKey) inspectVocab(LESSON_CONFIG.defaultSpotlightKey);
+      rebuildLeaves();
+      animateLeaves();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
